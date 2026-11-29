@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java Programming: Detailed Notes (Units I–IV + Swing)</title>
+<meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f6fa;--panel:#fff;--ink:#15233b;--muted:#54627a;--line:#d8dfea;--code:#0f1b2d;--codeink:#e4ebf7;--tip:#7a5200;--tipbg:#fff3d1;--u1:#1a4bd0;--u2:#0d7a6d;--u3:#b06a00;--u4:#b8245f;--u5:#6d3fc0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0d1420;--panel:#141d2d;--ink:#e5ebf5;--muted:#9aa9c0;--line:#26324a;--code:#0a111c;--tip:#ffd36b;--tipbg:#33270b;--u1:#7fa6ff;--u2:#4fd1bf;--u3:#f0a92e;--u4:#ff7fae;--u5:#b39aff}}
+:root[data-theme="dark"]{--paper:#0d1420;--panel:#141d2d;--ink:#e5ebf5;--muted:#9aa9c0;--line:#26324a;--code:#0a111c;--tip:#ffd36b;--tipbg:#33270b;--u1:#7fa6ff;--u2:#4fd1bf;--u3:#f0a92e;--u4:#ff7fae;--u5:#b39aff}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Literata,Georgia,serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--panel);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;z-index:5;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:10}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:5px 12px;border-radius:6px;border:2px solid var(--c)}
+nav a:hover{background:var(--c);color:var(--paper)}
+main{max-width:820px;margin:0 auto;padding:0 18px 80px}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(32px,6vw,54px);margin:44px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:18px}
+section.unit{margin-top:52px;border-top:8px solid var(--c)}
+h2{font-size:clamp(28px,4.5vw,42px);margin:20px 0 4px;color:var(--c)}
+h3{font-size:24px;margin:34px 0 10px;padding-left:12px;border-left:6px solid var(--c)}
+h4{font-size:18px;margin:20px 0 4px}
+p{margin:0 0 14px}ul,ol{padding-left:24px;margin:0 0 14px}li{margin-bottom:4px}
+code{font:14.5px "JetBrains Mono",ui-monospace,monospace;background:var(--line);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:0 0 16px;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;max-width:100%}
+pre code{background:none;padding:0;font:inherit}
+.tip{background:var(--tipbg);color:var(--tip);border-left:5px solid var(--tip);padding:10px 14px;border-radius:6px;margin:0 0 16px}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--line)}
+</style></head><body>
+<nav>
+<a href="#u1" style="--c:var(--u1)">Unit I</a><a href="#u2" style="--c:var(--u2)">Unit II</a><a href="#u3" style="--c:var(--u3)">Unit III</a><a href="#u4" style="--c:var(--u4)">Unit IV</a><a href="#u5" style="--c:var(--u5)">Swing</a><a href="#more" style="--c:var(--u2)">Extended notes</a><a href="#deep" style="--c:var(--u3)">Deep dive</a><a href="#explain" style="--c:var(--u4)">Explained in detail</a><a href="#swingx" style="--c:var(--u5)">Swing explained</a><a href="#u3x" style="--c:var(--u3)">Unit III explained</a><a href="#u4x" style="--c:var(--u4)">Unit IV explained</a>
+</nav>
+<main>
+<h1>Java Programming: detailed notes</h1>
+<p class="lead">Syllabus Units I–IV plus the Swing / JFrame / ActionListener topics from class. Every topic has the idea, a code example and the points examiners ask about.</p>
+
+<section class="unit" id="u1" style="--c:var(--u1)">
+<h2>Unit I: Origin, basics and control flow</h2>
+
+<h3>Java's lineage and creation</h3>
+<p>Java descends from <b>C</b> (syntax) and <b>C++</b> (object orientation). It was started in 1991 by James Gosling, Patrick Naughton and Mike Sheridan at Sun Microsystems as project <i>Oak</i> for embedded consumer devices. Because different devices use different CPUs, they needed a platform-independent language. When the Web arrived, the same need appeared on the Internet, so Oak was renamed <b>Java</b> and released in 1995. Oracle owns it today.</p>
+<h4>Java and the Internet</h4>
+<p>Applets (small programs downloaded and run in the browser) made Java famous. Java solved two Internet problems: <b>portability</b> (many machine types on the Net) and <b>security</b> (downloaded code must not harm the host).</p>
+
+<h3>Java's magic: bytecode and the JVM</h3>
+<p>The compiler <code>javac</code> does not produce machine code. It produces <b>bytecode</b> (<code>.class</code> file), an intermediate instruction set. The <b>Java Virtual Machine (JVM)</b> interprets it, and its JIT compiler converts hot code to native code at runtime. Any machine with a JVM runs the same bytecode: <i>write once, run anywhere</i>. The JVM also sandboxes the program, which gives security.</p>
+<pre><code>Hello.java --javac--> Hello.class (bytecode) --java--> JVM --> output</code></pre>
+<div class="tbl"><table><tr><th>JDK</th><th>JRE</th><th>JVM</th></tr><tr><td>Development kit: javac, debugger, tools + JRE</td><td>Runtime: JVM + class libraries</td><td>Executes bytecode</td></tr></table></div>
+
+<h3>Java features (buzzwords)</h3>
+<ul><li><b>Simple</b>: no pointers, no operator overloading, no header files.</li><li><b>Object-oriented</b>: everything lives in classes.</li><li><b>Robust</b>: strong type checking, exception handling, garbage collection.</li><li><b>Secure</b>: no pointers, bytecode verifier, sandbox.</li><li><b>Architecture-neutral / portable</b>: bytecode.</li><li><b>Multithreaded</b>, <b>Distributed</b> (RMI, networking), <b>Dynamic</b> (classes load at runtime), <b>High performance</b> (JIT).</li></ul>
+
+<h3>Program development and structure</h3>
+<pre><code>// File name must match the public class: Hello.java
+import java.util.Scanner;          // package import
+
+public class Hello {                // class definition
+    public static void main(String[] args) {   // entry point
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter name: ");
+        String name = sc.nextLine();
+        System.out.println("Hello, " + name);
+    }
+}
+// Compile: javac Hello.java      Run: java Hello</code></pre>
+<p>Structure order: documentation comments, <code>package</code>, <code>import</code>, class(es), and <code>main</code>. <code>public</code> = JVM can call it from anywhere, <code>static</code> = no object needed, <code>void</code> = returns nothing, <code>String[] args</code> = command-line arguments. The <b>class library</b> (API) is a set of ready-made packages: <code>java.lang</code> (auto-imported), <code>java.util</code>, <code>java.io</code>, <code>java.awt</code>, <code>javax.swing</code>, <code>java.net</code>.</p>
+
+<h3>OOP in Java</h3>
+<p>Four pillars: <b>Encapsulation</b> (data + methods bound in a class, hidden with <code>private</code>), <b>Inheritance</b> (reuse via <code>extends</code>), <b>Polymorphism</b> (one name, many forms), <b>Abstraction</b> (show what, hide how).</p>
+
+<h3>Strongly typed language, data types, literals, variables</h3>
+<p>Every variable and expression has a type known at compile time, and every assignment is type-checked.</p>
+<div class="tbl"><table><tr><th>Type</th><th>Size</th><th>Range / note</th></tr>
+<tr><td>byte</td><td>8 bit</td><td>-128 to 127</td></tr><tr><td>short</td><td>16</td><td>-32768 to 32767</td></tr><tr><td>int</td><td>32</td><td>about ±2.1 billion</td></tr><tr><td>long</td><td>64</td><td>needs suffix L</td></tr><tr><td>float</td><td>32</td><td>suffix f</td></tr><tr><td>double</td><td>64</td><td>default for decimals</td></tr><tr><td>char</td><td>16</td><td>Unicode, 0 to 65535</td></tr><tr><td>boolean</td><td>1 bit (logical)</td><td>true / false only</td></tr></table></div>
+<pre><code>int a = 10;  long big = 5000000000L;  float f = 3.5f;  double d = 3.14;
+char c = 'A';  boolean ok = true;  int hex = 0xFF, bin = 0b101, oct = 017;
+int million = 1_000_000;       // underscores allowed
+String s = "Java";             // string literal (a class, not primitive)</code></pre>
+
+<h3>Type conversion, casting, promotion</h3>
+<p><b>Widening (automatic)</b>: smaller to larger, no data loss: byte → short → int → long → float → double. <b>Narrowing (explicit cast)</b>: larger to smaller, may lose data.</p>
+<pre><code>int i = 100;  double d = i;        // automatic
+double x = 9.78;  int n = (int) x; // cast, n = 9 (truncates)
+byte b = (byte) 300;               // overflow: 44
+
+// Automatic promotion in expressions: byte/short/char become int
+byte p = 10, q = 20;
+// byte r = p * q;      // ERROR: result is int
+byte r = (byte)(p * q); // OK
+// If any operand is long/float/double, whole expression is promoted to it</code></pre>
+
+<h3>Operators and precedence</h3>
+<p>Arithmetic <code>+ - * / %</code>, relational <code>&lt; &gt; &lt;= &gt;= == !=</code>, logical <code>&amp;&amp; || !</code> (short-circuit), bitwise <code>&amp; | ^ ~ &lt;&lt; &gt;&gt; &gt;&gt;&gt;</code>, assignment <code>= += -=</code>, unary <code>++ --</code>, ternary <code>?:</code>.</p>
+<p>Precedence high to low: <code>() [] .</code> → <code>++ -- ! ~</code> → <code>* / %</code> → <code>+ -</code> → shifts → relational → <code>== !=</code> → <code>&amp;</code> → <code>^</code> → <code>|</code> → <code>&amp;&amp;</code> → <code>||</code> → <code>?:</code> → assignment.</p>
+<pre><code>int a = 5;  int b = a++ + ++a;   // 5 + 7 = 12, a = 7
+int max = (a &gt; b) ? a : b;
+// && does not evaluate right side if left is false (short-circuit)</code></pre>
+
+<h3>Decisions, switch, loops, jumps, scope</h3>
+<pre><code>if (marks &gt;= 90) grade = 'A';
+else if (marks &gt;= 75) grade = 'B';
+else grade = 'C';
+
+switch (day) {                 // int, char, String, enum allowed
+    case 1:  System.out.println("Mon"); break;   // break stops fall-through
+    case 2:  System.out.println("Tue"); break;
+    default: System.out.println("Other");
+}
+
+for (int i = 1; i &lt;= 5; i++) System.out.println(i);
+int j = 0; while (j &lt; 3) { j++; }
+do { j--; } while (j &gt; 0);          // runs at least once
+for (String s : names) System.out.println(s);   // for-each
+
+outer:
+for (int i = 0; i &lt; 3; i++)
+    for (int k = 0; k &lt; 3; k++) {
+        if (k == 1) continue;        // skip this iteration
+        if (i == 2) break outer;     // leave both loops
+    }</code></pre>
+<p><b>Scope</b>: a variable lives inside the block <code>{ }</code> where it is declared. Java does not allow a local variable to shadow another local variable in an enclosing block. Jump statements: <code>break</code>, <code>continue</code>, <code>return</code>.</p>
+</section>
+
+<section class="unit" id="u2" style="--c:var(--u2)">
+<h2>Unit II: Classes, arrays, strings, inheritance</h2>
+
+<h3>Defining classes, methods, constructors, objects</h3>
+<pre><code>class Student {
+    private int roll;  private String name;     // instance variables
+
+    Student() { this(0, "NA"); }                  // default constructor
+    Student(int roll, String name) {              // parameterised
+        this.roll = roll;      // 'this' = current object, resolves name clash
+        this.name = name;
+    }
+    void show() { System.out.println(roll + " " + name); }
+    int getRoll() { return roll; }
+}
+public class Test {
+    public static void main(String[] a) {
+        Student s1 = new Student(1, "Asha");   // new allocates memory
+        Student s2 = s1;       // copies the REFERENCE, both point to one object
+        s2.show();
+        s1 = null;             // object still reachable via s2
+    }
+}</code></pre>
+<ul><li>Constructor: same name as class, no return type, called by <code>new</code>. Can be overloaded.</li><li>Method overloading: same name, different parameter lists.</li><li><b>Garbage collection</b>: the JVM frees objects with no references. <code>System.gc()</code> only requests it; <code>finalize()</code> is deprecated.</li></ul>
+
+<h3>Arrays</h3>
+<pre><code>int[] a = new int[5];  int[] b = {4, 2, 9};  int[][] m = new int[3][3];
+int[][] jag = new int[2][];  jag[0] = new int[3];  jag[1] = new int[5];
+System.out.println(b.length);
+java.util.Arrays.sort(b);   System.out.println(java.util.Arrays.toString(b));
+char[] ch = {'J','a','v','a'};  String s = new String(ch);</code></pre>
+
+<h3>Strings: String (immutable) vs StringBuffer (mutable)</h3>
+<pre><code>String s = "Hello World";
+s.length();  s.charAt(1);  s.substring(6);  s.substring(0,5);
+s.indexOf('o');  s.toUpperCase();  s.replace('l','L');  s.trim();
+s.equals("hello world");  s.equalsIgnoreCase("hello world");  s.compareTo("Hi");
+s.concat("!");     // returns NEW string; s itself is unchanged
+
+String a = "hi", b = "hi", c = new String("hi");
+a == b;    // true  (string pool)    a == c;  // false   a.equals(c);  // true
+
+StringBuffer sb = new StringBuffer("Java");
+sb.append(" Rocks");  sb.insert(0, "I love ");  sb.reverse();
+sb.deleteCharAt(0);   sb.setCharAt(0,'X');     sb.length();</code></pre>
+<div class="tip"><b>Exam point:</b> <code>StringBuffer</code> is thread-safe (synchronized); <code>StringBuilder</code> is the faster, non-synchronized version. Use <code>equals()</code> for content and <code>==</code> only for references.</div>
+
+<h3>Inheritance, access, polymorphism, abstraction, final, Object</h3>
+<pre><code>class Animal {
+    protected String name = "animal";
+    Animal() { System.out.println("Animal()"); }
+    void sound() { System.out.println("..."); }
+}
+class Dog extends Animal {          // multilevel: Puppy extends Dog is also fine
+    Dog() { super(); System.out.println("Dog()"); }   // super calls parent
+    @Override void sound() { System.out.println("Bark"); }   // overriding
+}
+Animal x = new Dog();   // upcasting
+x.sound();              // prints Bark: dynamic (runtime) method dispatch</code></pre>
+<div class="tbl"><table><tr><th>Modifier</th><th>Class</th><th>Package</th><th>Subclass</th><th>World</th></tr>
+<tr><td>private</td><td>yes</td><td>no</td><td>no</td><td>no</td></tr><tr><td>default</td><td>yes</td><td>yes</td><td>no</td><td>no</td></tr><tr><td>protected</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr><tr><td>public</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr></table></div>
+<pre><code>abstract class Shape {                  // cannot be instantiated
+    abstract double area();             // no body
+    void info() { System.out.println("Area=" + area()); }
+}
+class Circle extends Shape {
+    double r = 2;
+    double area() { return Math.PI * r * r; }
+}
+final int MAX = 10;        // constant
+final void f() {}          // cannot be overridden
+final class Z {}           // cannot be extended</code></pre>
+<p><b>Object class</b> is the root of every class. Key methods: <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code>, <code>getClass()</code>, <code>clone()</code>. Java has no multiple inheritance of classes (ambiguity), only via interfaces. <b>Compile-time polymorphism</b> = overloading; <b>runtime polymorphism</b> = overriding.</p>
+</section>
+
+<section class="unit" id="u3" style="--c:var(--u3)">
+<h2>Unit III: Interfaces, exceptions, threads</h2>
+
+<h3>Interfaces and multiple inheritance</h3>
+<pre><code>interface Drawable { void draw(); }            // methods are public abstract
+interface Resizable { void resize(int p); }
+class Box implements Drawable, Resizable {       // multiple inheritance of type
+    public void draw()  { System.out.println("Box"); }
+    public void resize(int p) { System.out.println(p + "%"); }
+}
+Drawable d = new Box();   // interface reference, applies polymorphism</code></pre>
+<p>Interface fields are <code>public static final</code>. Since Java 8, interfaces can have <code>default</code> and <code>static</code> methods. A class uses <code>extends</code> for a class, <code>implements</code> for an interface; an interface <code>extends</code> other interfaces.</p>
+
+<h3>Exception handling</h3>
+<p>An exception is a runtime event that disrupts normal flow. Hierarchy: <code>Throwable</code> → <code>Error</code> (not handled, e.g. OutOfMemoryError) and <code>Exception</code>. <b>Checked</b> (compiler forces handling: IOException, SQLException) vs <b>unchecked</b> (RuntimeException: ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException, NumberFormatException).</p>
+<pre><code>try {
+    int r = 10 / Integer.parseInt(s);
+} catch (ArithmeticException e) {
+    System.out.println("Divide by zero: " + e.getMessage());
+} catch (NumberFormatException | NullPointerException e) {
+    System.out.println("Bad input");
+} finally {
+    System.out.println("always runs");     // cleanup
+}
+
+void read() throws java.io.IOException { ... }   // declares, passes the duty on
+throw new IllegalArgumentException("negative");  // raise manually
+
+class AgeException extends Exception {           // user-defined exception
+    AgeException(String m) { super(m); }
+}
+static void check(int age) throws AgeException {
+    if (age &lt; 18) throw new AgeException("Under 18");
+}</code></pre>
+<div class="tip"><b>Exam point:</b> <code>throw</code> raises one exception inside a method; <code>throws</code> declares exceptions in the signature. Catch the more specific exception before the general one.</div>
+
+<h3>Multithreading</h3>
+<p>A thread is a lightweight path of execution. Life cycle: New → Runnable → Running → Blocked/Waiting → Terminated.</p>
+<pre><code>class T1 extends Thread {
+    public void run() { for (int i=1;i&lt;=3;i++) System.out.println(getName()+" "+i); }
+}
+class T2 implements Runnable {
+    public void run() { System.out.println("Runnable running"); }
+}
+public class Demo {
+    public static void main(String[] a) throws InterruptedException {
+        T1 t = new T1();  t.setPriority(Thread.MAX_PRIORITY);   // 1 to 10, default 5
+        Thread u = new Thread(new T2());
+        t.start();  u.start();      // start() NOT run()
+        t.join();                   // wait for t to finish
+    }
+}</code></pre>
+<h4>Synchronization and inter-thread communication</h4>
+<pre><code>class Counter {
+    private int c = 0;
+    synchronized void inc() { c++; }    // one thread at a time (monitor lock)
+}
+class Buffer {                          // producer-consumer
+    int item; boolean has = false;
+    synchronized void put(int v) throws InterruptedException {
+        while (has) wait();             // release lock and wait
+        item = v; has = true; notify(); // wake the consumer
+    }
+    synchronized int get() throws InterruptedException {
+        while (!has) wait();
+        has = false; notify(); return item;
+    }
+}</code></pre>
+<p><code>wait()</code>, <code>notify()</code>, <code>notifyAll()</code> belong to <code>Object</code> and must be called inside synchronized code. <b>Deadlock</b>: thread A holds lock 1 and waits for lock 2 while thread B holds lock 2 and waits for lock 1, so neither proceeds. Avoid it by acquiring locks in the same fixed order everywhere.</p>
+</section>
+
+<section class="unit" id="u4" style="--c:var(--u4)">
+<h2>Unit IV: Input and output</h2>
+
+<h3>Files and directories</h3>
+<pre><code>import java.io.*;
+File f = new File("data.txt");
+f.exists(); f.getName(); f.getAbsolutePath(); f.length();
+f.isFile(); f.isDirectory(); f.canRead(); f.delete();
+f.createNewFile();                  // throws IOException
+File dir = new File("mydir");  dir.mkdir();
+for (String n : dir.list()) System.out.println(n);   // list contents</code></pre>
+
+<h3>Streams overview</h3>
+<div class="tbl"><table><tr><th></th><th>Input</th><th>Output</th></tr><tr><td>Byte streams (8-bit, any data)</td><td>InputStream → FileInputStream</td><td>OutputStream → FileOutputStream</td></tr><tr><td>Character streams (16-bit text)</td><td>Reader → FileReader, BufferedReader</td><td>Writer → FileWriter, BufferedWriter, PrintWriter</td></tr></table></div>
+
+<h3>Character streams, buffered, PrintWriter</h3>
+<pre><code>try (FileWriter fw = new FileWriter("a.txt")) {      // try-with-resources closes it
+    fw.write("Hello\nJava");
+} catch (IOException e) { e.printStackTrace(); }
+
+try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {
+    String line;
+    while ((line = br.readLine()) != null) System.out.println(line);
+}   // buffering reads a block at a time: faster than char by char
+
+PrintWriter pw = new PrintWriter(new FileWriter("b.txt"));
+pw.println("Name: Asha");  pw.printf("Marks: %d%n", 90);  pw.close();
+
+BufferedReader kb = new BufferedReader(new InputStreamReader(System.in));
+String in = kb.readLine();      // console input</code></pre>
+
+<h3>Byte streams (copy any file)</h3>
+<pre><code>try (FileInputStream in = new FileInputStream("pic.jpg");
+     FileOutputStream out = new FileOutputStream("copy.jpg")) {
+    int b;
+    while ((b = in.read()) != -1) out.write(b);      // -1 means end of file
+}
+// DataOutputStream / DataInputStream: writeInt(), writeUTF(), readInt() ...</code></pre>
+
+<h3>Random access files</h3>
+<p>Allows reading and writing at any position using a file pointer, unlike sequential streams.</p>
+<pre><code>RandomAccessFile raf = new RandomAccessFile("r.dat", "rw");   // "r" or "rw"
+raf.writeInt(10);  raf.writeInt(20);  raf.writeInt(30);
+raf.seek(4);                       // move pointer to byte 4 (2nd int)
+System.out.println(raf.readInt()); // 20
+System.out.println(raf.getFilePointer() + " " + raf.length());
+raf.close();</code></pre>
+</section>
+
+<section class="unit" id="u5" style="--c:var(--u5)">
+<h2>Swing, JFrame and ActionListener</h2>
+
+<h3>Basics</h3>
+<p><b>AWT</b> (<code>java.awt</code>) uses heavyweight, OS-native components. <b>Swing</b> (<code>javax.swing</code>) is built on AWT but is lightweight, pure Java and platform-independent in look. Swing class names start with J: <code>JFrame</code>, <code>JPanel</code>, <code>JButton</code>, <code>JLabel</code>, <code>JTextField</code>, <code>JTextArea</code>, <code>JCheckBox</code>, <code>JRadioButton</code>, <code>JComboBox</code>.</p>
+<p><code>JFrame</code> is the top-level window. Components go in its <b>content pane</b>. Key methods: <code>setTitle</code>, <code>setSize</code>, <code>setLayout</code>, <code>add</code>, <code>setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</code>, <code>setLocationRelativeTo(null)</code>, <code>setVisible(true)</code>.</p>
+
+<h3>Minimal JFrame</h3>
+<pre><code>import javax.swing.*;
+public class MyFrame {
+    public static void main(String[] args) {
+        JFrame f = new JFrame("My First Window");
+        f.setSize(400, 300);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+    }
+}</code></pre>
+
+<h3>Event handling and ActionListener</h3>
+<p>Swing uses the <b>delegation event model</b>: a <b>source</b> (button) generates an <b>event</b> (<code>ActionEvent</code>) and a registered <b>listener</b> handles it. Steps: (1) implement <code>ActionListener</code> (package <code>java.awt.event</code>), (2) write <code>actionPerformed(ActionEvent e)</code>, (3) register with <code>button.addActionListener(this)</code>.</p>
+<h4>Example: adder using JFrame + ActionListener</h4>
+<pre><code>import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Adder extends JFrame implements ActionListener {
+    JTextField t1 = new JTextField(8), t2 = new JTextField(8);
+    JLabel result = new JLabel("Result: ");
+    JButton add = new JButton("Add"), clear = new JButton("Clear");
+
+    Adder() {
+        setTitle("Adder");
+        setLayout(new FlowLayout());
+        add(new JLabel("A:"));  add(t1);
+        add(new JLabel("B:"));  add(t2);
+        add(add);  add(clear);  add(result);
+        add.addActionListener(this);      // register listener
+        clear.addActionListener(this);
+        setSize(350, 150);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == add) {
+            try {
+                int s = Integer.parseInt(t1.getText()) + Integer.parseInt(t2.getText());
+                result.setText("Result: " + s);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Enter valid numbers");
+            }
+        } else if (e.getSource() == clear) {
+            t1.setText("");  t2.setText("");  result.setText("Result: ");
+        }
+    }
+    public static void main(String[] a) {
+        SwingUtilities.invokeLater(Adder::new);   // run GUI on event thread
+    }
+}</code></pre>
+<h4>Other ways to attach a listener</h4>
+<pre><code>// Anonymous inner class
+btn.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) { label.setText("Clicked"); }
+});
+// Lambda (Java 8+), ActionListener has one method
+btn.addActionListener(e -&gt; label.setText("Clicked"));
+// e.getActionCommand() returns the button text; e.getSource() returns the object</code></pre>
+
+<h3>Layout managers</h3>
+<div class="tbl"><table><tr><th>Layout</th><th>Behaviour</th></tr><tr><td>FlowLayout</td><td>Left to right, wraps (default for JPanel)</td></tr><tr><td>BorderLayout</td><td>NORTH, SOUTH, EAST, WEST, CENTER (default for JFrame)</td></tr><tr><td>GridLayout(r,c)</td><td>Equal-size grid cells</td></tr><tr><td>null layout</td><td>Manual <code>setBounds(x,y,w,h)</code></td></tr></table></div>
+<pre><code>JPanel p = new JPanel(new GridLayout(2, 2, 5, 5));
+frame.add(p, BorderLayout.CENTER);
+JCheckBox cb = new JCheckBox("Java");  cb.isSelected();
+JComboBox&lt;String&gt; box = new JComboBox&lt;&gt;(new String[]{"A","B"});  box.getSelectedItem();</code></pre>
+<div class="tip"><b>Exam point:</b> Other listeners: <code>MouseListener</code>, <code>KeyListener</code>, <code>ItemListener</code>, <code>WindowListener</code>. <code>ActionListener</code> has only one method, so it needs no adapter class.</div>
+</section>
+
+<section class="unit" id="more" style="--c:var(--u2)">
+<h2>Extended notes and likely questions</h2>
+
+<h3>Unit I: environment, tools, command-line input</h3>
+<div class="tbl"><table><tr><th>Tool</th><th>Use</th></tr><tr><td><code>javac</code></td><td>Compiler: .java to .class</td></tr><tr><td><code>java</code></td><td>Launcher: starts the JVM and runs a class</td></tr><tr><td><code>javadoc</code></td><td>Generates HTML documentation from <code>/** */</code> comments</td></tr><tr><td><code>jar</code></td><td>Packs classes into a .jar archive</td></tr><tr><td><code>jdb</code></td><td>Debugger</td></tr></table></div>
+<p>Setup: install the JDK, set <code>JAVA_HOME</code> to its folder and add its <code>bin</code> folder to <code>PATH</code>, then check with <code>java -version</code>. Comments: <code>//</code> single line, <code>/* */</code> multi line, <code>/** */</code> documentation. Naming convention: classes <code>PascalCase</code>, methods and variables <code>camelCase</code>, constants <code>UPPER_CASE</code>.</p>
+<pre><code>public class Args {
+    public static void main(String[] args) {
+        // run: java Args 5 7
+        int sum = Integer.parseInt(args[0]) + Integer.parseInt(args[1]);
+        System.out.println("Sum = " + sum);   // 12
+    }
+}</code></pre>
+<h4>Bitwise and shift operators</h4>
+<pre><code>int a = 12, b = 10;          // 1100 and 1010
+System.out.println(a &amp; b);    // 8   (1000)
+System.out.println(a | b);    // 14  (1110)
+System.out.println(a ^ b);    // 6   (0110)
+System.out.println(~a);       // -13 (two's complement)
+System.out.println(a &lt;&lt; 2);   // 48  (multiply by 4)
+System.out.println(-16 &gt;&gt; 2);  // -4  (sign kept)
+System.out.println(-16 &gt;&gt;&gt; 28);// 15  (zero fill)</code></pre>
+<h4>Scanner methods and scope example</h4>
+<pre><code>Scanner sc = new Scanner(System.in);
+int i = sc.nextInt();  double d = sc.nextDouble();  String w = sc.next();
+sc.nextLine();         // consume leftover newline before reading a line
+String line = sc.nextLine();
+
+int x = 10;
+{ int y = 5; }          // y exists only in this block
+// int x = 3;           // ERROR in Java: x already defined
+for (int k = 0; k &lt; 3; k++) { }   // k dies after the loop</code></pre>
+<div class="tip"><b>Likely questions:</b> Why is Java platform independent? Explain bytecode and JVM. Difference between JDK, JRE, JVM. Why is Java strongly typed? Explain type casting with an example. Difference between <code>break</code> and <code>continue</code>. Explain <code>switch</code> with fall-through.</div>
+
+<h3>Unit II: static, overloading, Object methods</h3>
+<pre><code>class Account {
+    static int count = 0;           // one copy shared by all objects
+    static final double RATE = 4.5;
+    int id;
+    static { System.out.println("class loaded"); }   // static block, runs once
+    { count++; }                    // instance block, runs for every new object
+    Account() { id = count; }
+    static int total() { return count; }   // static method: no 'this'
+}
+// Account.total();  call with the class name
+
+class Calc {                       // method overloading
+    int add(int a, int b) { return a + b; }
+    double add(double a, double b) { return a + b; }
+    int add(int a, int b, int c) { return a + b + c; }
+    int sum(int... n) { int s = 0; for (int v : n) s += v; return s; }  // varargs
+}</code></pre>
+<h4>Overriding Object methods</h4>
+<pre><code>class Point {
+    int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+    @Override public String toString() { return "(" + x + "," + y + ")"; }
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Point)) return false;
+        Point p = (Point) o;
+        return x == p.x &amp;&amp; y == p.y;
+    }
+    @Override public int hashCode() { return 31 * x + y; }
+}
+// new Point(1,2).equals(new Point(1,2)) is true; == would be false</code></pre>
+<h4>Constructor chaining order and key rules</h4>
+<ul><li>When a subclass object is created, the <b>parent constructor runs first</b>, then the child's. If you write nothing, Java inserts <code>super();</code> as the first line.</li><li><code>this(...)</code> or <code>super(...)</code> must be the first statement in a constructor.</li><li>An overriding method cannot reduce access (a <code>public</code> method cannot become <code>protected</code>) and has the same signature.</li><li><code>static</code>, <code>private</code> and <code>final</code> methods are not overridden dynamically.</li><li>Abstract class: can have constructors, fields and concrete methods. Interface: no instance fields, no constructors.</li><li><code>instanceof</code> tests the real type of an object before downcasting.</li></ul>
+<h4>Immutable vs mutable strings</h4>
+<p>Each "change" to a <code>String</code> creates a new object, so loops that join strings waste memory. Use <code>StringBuilder</code>/<code>StringBuffer</code> there.</p>
+<pre><code>String s = "a";  for (int i = 0; i &lt; 3; i++) s += i;     // creates 3 extra objects
+StringBuilder sb = new StringBuilder("a");
+for (int i = 0; i &lt; 3; i++) sb.append(i);                // one object, modified
+sb.capacity();  sb.ensureCapacity(100);   // initial capacity is 16
+// Palindrome check
+boolean pal = new StringBuilder(w).reverse().toString().equals(w);</code></pre>
+<div class="tip"><b>Likely questions:</b> Explain constructors and constructor overloading. Role of <code>this</code> and <code>super</code>. Difference between overloading and overriding. What is an abstract class? Difference between abstract class and interface. Why are strings immutable? <code>String</code> vs <code>StringBuffer</code>. Explain the access modifiers table. Explain garbage collection.</div>
+
+<h3>Unit III: hierarchy, life cycle, deadlock code</h3>
+<div class="tbl"><table><tr><th>Exception</th><th>Cause</th></tr><tr><td>ArithmeticException</td><td>Divide by zero</td></tr><tr><td>ArrayIndexOutOfBoundsException</td><td>Bad array index</td></tr><tr><td>NullPointerException</td><td>Using a null reference</td></tr><tr><td>ClassCastException</td><td>Invalid downcast</td></tr><tr><td>NumberFormatException</td><td>parseInt("abc")</td></tr><tr><td>FileNotFoundException / IOException</td><td>File problems (checked)</td></tr><tr><td>InterruptedException</td><td>Sleeping/waiting thread interrupted (checked)</td></tr></table></div>
+<p><b>How the JVM handles an exception:</b> it creates an exception object, stops the current flow and searches the call stack for a matching <code>catch</code>. If none is found, the default handler prints the stack trace and ends the thread. <code>finally</code> runs even after <code>return</code>, but not after <code>System.exit()</code>.</p>
+<pre><code>try {
+    int[] a = new int[2];  a[5] = 1;
+} catch (Exception e) {
+    System.out.println(e);              // java.lang.ArrayIndexOutOfBoundsException: ...
+    e.printStackTrace();
+}
+// Nested try, and rethrow
+try { try { int z = 1 / 0; } catch (ArithmeticException e) { throw new RuntimeException("wrapped", e); } }
+catch (RuntimeException e) { System.out.println(e.getCause()); }</code></pre>
+<h4>Thread life cycle and useful methods</h4>
+<div class="tbl"><table><tr><th>State</th><th>Entered by</th></tr><tr><td>New</td><td><code>new Thread()</code></td></tr><tr><td>Runnable</td><td><code>start()</code>, ready for the CPU</td></tr><tr><td>Running</td><td>Scheduler picks it</td></tr><tr><td>Blocked / Waiting / Timed waiting</td><td>Waiting for a lock, <code>wait()</code>, <code>sleep(ms)</code>, <code>join()</code></td></tr><tr><td>Terminated</td><td><code>run()</code> finished or exception</td></tr></table></div>
+<pre><code>Thread t = new Thread(() -&gt; {
+    for (int i = 1; i &lt;= 3; i++) {
+        System.out.println(Thread.currentThread().getName() + " " + i);
+        try { Thread.sleep(500); } catch (InterruptedException e) { }
+    }
+}, "Worker-1");
+t.start();  t.isAlive();  t.getPriority();  Thread.yield();
+// Creating multiple threads
+for (int i = 0; i &lt; 3; i++) new Thread(new T2()).start();</code></pre>
+<h4>A program that deadlocks</h4>
+<pre><code>Object A = new Object(), B = new Object();
+new Thread(() -&gt; { synchronized (A) { pause(); synchronized (B) { } } }).start();
+new Thread(() -&gt; { synchronized (B) { pause(); synchronized (A) { } } }).start();
+// T1 holds A and wants B; T2 holds B and wants A: both wait forever.
+// Fix: both threads lock A first, then B.</code></pre>
+<div class="tip"><b>Likely questions:</b> Checked vs unchecked exceptions. <code>throw</code> vs <code>throws</code>. Write a user-defined exception program. Two ways to create a thread and which is better (Runnable, since Java has single inheritance). Why synchronization? Explain <code>wait/notify</code> with producer-consumer. What is deadlock and how to avoid it?</div>
+
+<h3>Unit IV: more I/O programs</h3>
+<pre><code>// Append to a file instead of overwriting
+FileWriter fw = new FileWriter("log.txt", true);
+// Read a file with Scanner
+try (Scanner in = new Scanner(new File("a.txt"))) {
+    while (in.hasNextLine()) System.out.println(in.nextLine());
+}
+// Count words and lines
+int lines = 0, words = 0;
+try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {
+    String l;
+    while ((l = br.readLine()) != null) { lines++; words += l.trim().isEmpty() ? 0 : l.trim().split("\\s+").length; }
+}
+// Buffered byte copy (faster)
+try (BufferedInputStream bi = new BufferedInputStream(new FileInputStream("a.bin"));
+     BufferedOutputStream bo = new BufferedOutputStream(new FileOutputStream("b.bin"))) {
+    byte[] buf = new byte[4096];  int n;
+    while ((n = bi.read(buf)) != -1) bo.write(buf, 0, n);
+}
+// DataStreams write primitives in binary
+try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("d.dat"))) {
+    dos.writeInt(7);  dos.writeDouble(2.5);  dos.writeUTF("hi");
+}
+try (DataInputStream dis = new DataInputStream(new FileInputStream("d.dat"))) {
+    System.out.println(dis.readInt() + " " + dis.readDouble() + " " + dis.readUTF());  // same order
+}</code></pre>
+<p><code>System.in</code> is an <code>InputStream</code>, <code>System.out</code> and <code>System.err</code> are <code>PrintStream</code>s. <code>FileReader</code> reads characters using the default encoding; <code>FileInputStream</code> reads raw bytes (images, audio). Always close streams, preferably with try-with-resources.</p>
+<div class="tip"><b>Likely questions:</b> Byte stream vs character stream. Why use buffered streams? Methods of the <code>File</code> class. Explain <code>RandomAccessFile</code> with <code>seek()</code>. Write a program to copy a file. Role of <code>PrintWriter</code>.</div>
+
+<h3>Swing: more components and events</h3>
+<h4>Checkbox, radio buttons, text area and a dialog</h4>
+<pre><code>public class Form extends JFrame implements ActionListener {
+    JTextField name = new JTextField(12);
+    JRadioButton male = new JRadioButton("Male", true), female = new JRadioButton("Female");
+    JCheckBox java = new JCheckBox("Java"), py = new JCheckBox("Python");
+    JTextArea out = new JTextArea(5, 25);
+    JButton submit = new JButton("Submit");
+    Form() {
+        setLayout(new FlowLayout());
+        ButtonGroup g = new ButtonGroup();  g.add(male);  g.add(female);  // only one selectable
+        add(new JLabel("Name:")); add(name); add(male); add(female); add(java); add(py);
+        add(submit); add(new JScrollPane(out));
+        submit.addActionListener(this);
+        setSize(350, 300);  setDefaultCloseOperation(EXIT_ON_CLOSE);  setVisible(true);
+    }
+    public void actionPerformed(ActionEvent e) {
+        String s = "Name: " + name.getText() + "\nGender: " + (male.isSelected() ? "Male" : "Female");
+        s += "\nSkills: " + (java.isSelected() ? "Java " : "") + (py.isSelected() ? "Python" : "");
+        out.setText(s);
+        JOptionPane.showMessageDialog(this, "Saved", "Info", JOptionPane.INFORMATION_MESSAGE);
+    }
+    public static void main(String[] a) { new Form(); }
+}</code></pre>
+<h4>Simple calculator with GridLayout and getActionCommand()</h4>
+<pre><code>class Calc extends JFrame implements ActionListener {
+    JTextField display = new JTextField();
+    String op = "";  double first = 0;
+    Calc() {
+        add(display, BorderLayout.NORTH);
+        JPanel p = new JPanel(new GridLayout(4, 4, 3, 3));
+        for (String t : "789/456*123-0C=+".split("")) {
+            JButton b = new JButton(t);  b.addActionListener(this);  p.add(b);
+        }
+        add(p, BorderLayout.CENTER);
+        setSize(260, 300);  setDefaultCloseOperation(EXIT_ON_CLOSE);  setVisible(true);
+    }
+    public void actionPerformed(ActionEvent e) {
+        String c = e.getActionCommand();             // text of the pressed button
+        if (Character.isDigit(c.charAt(0))) display.setText(display.getText() + c);
+        else if (c.equals("C")) display.setText("");
+        else if (c.equals("=")) {
+            double second = Double.parseDouble(display.getText());
+            double r = op.equals("+") ? first + second : op.equals("-") ? first - second
+                     : op.equals("*") ? first * second : first / second;
+            display.setText(String.valueOf(r));
+        } else { op = c;  first = Double.parseDouble(display.getText());  display.setText(""); }
+    }
+    public static void main(String[] a) { new Calc(); }
+}</code></pre>
+<h4>Mouse, key and window events, adapters, menus</h4>
+<pre><code>// MouseListener has 5 methods: clicked, pressed, released, entered, exited
+panel.addMouseListener(new MouseAdapter() {       // adapter: override only what you need
+    public void mouseClicked(MouseEvent e) { label.setText("x=" + e.getX() + " y=" + e.getY()); }
+});
+textField.addKeyListener(new KeyAdapter() {         // keyTyped, keyPressed, keyReleased
+    public void keyPressed(KeyEvent e) { if (e.getKeyCode() == KeyEvent.VK_ENTER) label.setText("Enter"); }
+});
+frame.addWindowListener(new WindowAdapter() {
+    public void windowClosing(WindowEvent e) { System.exit(0); }
+});
+
+JMenuBar bar = new JMenuBar();  JMenu file = new JMenu("File");
+JMenuItem exit = new JMenuItem("Exit");  exit.addActionListener(e -&gt; System.exit(0));
+file.add(exit);  bar.add(file);  frame.setJMenuBar(bar);</code></pre>
+<div class="tbl"><table><tr><th>Listener</th><th>Event</th><th>Typical source</th></tr><tr><td>ActionListener</td><td>ActionEvent</td><td>JButton, JTextField (Enter), JMenuItem</td></tr><tr><td>ItemListener</td><td>ItemEvent</td><td>JCheckBox, JComboBox</td></tr><tr><td>MouseListener</td><td>MouseEvent</td><td>Any component</td></tr><tr><td>KeyListener</td><td>KeyEvent</td><td>Text components</td></tr><tr><td>WindowListener</td><td>WindowEvent</td><td>JFrame</td></tr></table></div>
+<div class="tip"><b>Likely questions:</b> AWT vs Swing. Explain the delegation event model. Steps to handle a button click. Write a Swing program with <code>JFrame</code>, two text fields and an <code>ActionListener</code>. What are layout managers? Why use adapter classes? Why call <code>setVisible(true)</code> last?</div>
+</section>
+
+<section class="unit" id="deep" style="--c:var(--u3)">
+<h2>Deep dive: references, traces and advanced Swing</h2>
+
+<h3>Java history timeline and editions</h3>
+<div class="tbl"><table><tr><th>Year</th><th>Event</th></tr><tr><td>1991</td><td>Green project at Sun; language called Oak (named after a tree outside Gosling's office)</td></tr><tr><td>1995</td><td>Renamed Java; Netscape adds Java support; Java 1.0 and applets</td></tr><tr><td>1997</td><td>JDK 1.1: inner classes, JavaBeans, JDBC, RMI</td></tr><tr><td>1998</td><td>Java 2 (J2SE 1.2): Swing, Collections</td></tr><tr><td>2004</td><td>Java 5: generics, enhanced for, enums, annotations</td></tr><tr><td>2010</td><td>Oracle acquires Sun</td></tr><tr><td>2014</td><td>Java 8: lambdas, streams, default methods</td></tr><tr><td>2017 onward</td><td>Six-month release cycle; Java 17 and 21 are long-term support</td></tr></table></div>
+<p><b>Lineage:</b> C gave syntax, control statements and operators; C++ gave classes, objects, inheritance and exceptions. Java removed what made C++ unsafe or complex: pointers, multiple class inheritance, operator overloading, destructors, <code>goto</code> and the preprocessor. Editions: <b>Java SE</b> (standard), <b>Java EE / Jakarta EE</b> (enterprise), <b>Java ME</b> (mobile and embedded).</p>
+<h4>How the JVM runs a class</h4>
+<ol><li><b>Class loader</b> loads the .class file.</li><li><b>Bytecode verifier</b> checks it is valid and safe (no illegal casts, stack overflows or forged pointers).</li><li><b>Execution engine</b> interprets bytecode; the <b>JIT compiler</b> turns frequently used methods into native code.</li><li><b>Memory</b>: <i>heap</i> holds objects (garbage collected), <i>stack</i> holds method frames and local variables, <i>method area</i> holds class data and static fields.</li></ol>
+
+<h3>String method reference</h3>
+<div class="tbl"><table><tr><th>Method</th><th>Result for <code>s = "Hello World"</code></th></tr>
+<tr><td><code>length()</code></td><td>11</td></tr><tr><td><code>charAt(4)</code></td><td>'o'</td></tr><tr><td><code>indexOf("o")</code> / <code>lastIndexOf('o')</code></td><td>4 / 7</td></tr><tr><td><code>substring(3, 7)</code></td><td>"lo W" (end index excluded)</td></tr><tr><td><code>contains("World")</code></td><td>true</td></tr><tr><td><code>startsWith("He")</code> / <code>endsWith("d")</code></td><td>true / true</td></tr><tr><td><code>replace("l", "L")</code></td><td>"HeLLo WorLd"</td></tr><tr><td><code>toLowerCase()</code></td><td>"hello world"</td></tr><tr><td><code>split(" ")</code></td><td>["Hello", "World"]</td></tr><tr><td><code>isEmpty()</code> / <code>isBlank()</code></td><td>false / false</td></tr><tr><td><code>compareTo("Help")</code></td><td>negative ('l' comes before 'p')</td></tr><tr><td><code>String.valueOf(25)</code></td><td>"25"</td></tr><tr><td><code>String.join("-", "a", "b")</code></td><td>"a-b"</td></tr><tr><td><code>toCharArray()</code></td><td>char[] of all characters</td></tr><tr><td><code>intern()</code></td><td>Reference from the string pool</td></tr></table></div>
+<p><b>Why immutable?</b> Strings are shared through the pool, so changing one would change every holder. Immutability also makes them thread-safe, safe as hash keys and safe for security-sensitive values like file paths.</p>
+
+<h3>The Object class and interface details</h3>
+<div class="tbl"><table><tr><th>Method</th><th>Purpose</th></tr><tr><td><code>toString()</code></td><td>Text form; default is ClassName@hashcode</td></tr><tr><td><code>equals(Object)</code></td><td>Content comparison; default is the same as <code>==</code></td></tr><tr><td><code>hashCode()</code></td><td>Integer for hashing; equal objects must give equal hash codes</td></tr><tr><td><code>getClass()</code></td><td>Runtime class: <code>obj.getClass().getName()</code></td></tr><tr><td><code>clone()</code></td><td>Copy of the object (class must implement <code>Cloneable</code>)</td></tr><tr><td><code>wait() notify() notifyAll()</code></td><td>Thread coordination</td></tr><tr><td><code>finalize()</code></td><td>Called before collection (deprecated)</td></tr></table></div>
+<pre><code>interface Vehicle {
+    int WHEELS = 4;                       // public static final
+    void start();                         // public abstract
+    default void honk() { System.out.println("Beep"); }   // Java 8: has a body
+    static void info() { System.out.println("Vehicle API"); }
+}
+interface A { default void hi() { System.out.println("A"); } }
+interface B { default void hi() { System.out.println("B"); } }
+class C implements A, B {             // diamond conflict: you MUST resolve it
+    public void hi() { A.super.hi(); } // choose A's version
+}</code></pre>
+<div class="tbl"><table><tr><th>Abstract class</th><th>Interface</th></tr><tr><td>Uses <code>extends</code>, only one</td><td>Uses <code>implements</code>, many</td></tr><tr><td>Can have instance variables and constructors</td><td>Only constants; no constructors</td></tr><tr><td>Any access modifiers on members</td><td>Members are public</td></tr><tr><td>For related classes sharing code</td><td>For a capability unrelated classes can share</td></tr></table></div>
+
+<h3>Output traces</h3>
+<h4>Constructor order</h4>
+<pre><code>class A { A() { System.out.println("A"); } }
+class B extends A { B() { System.out.println("B"); } }
+class C extends B { C() { System.out.println("C"); } }
+new C();
+// Output: A  B  C   (top of the hierarchy first)</code></pre>
+<h4>finally and return</h4>
+<pre><code>static int f() {
+    try { return 1; }
+    finally { System.out.println("cleanup"); }
+}
+System.out.println(f());
+// Output: cleanup, then 1  (finally runs before the value is returned)</code></pre>
+<h4>String identity</h4>
+<pre><code>String a = "hi", b = "hi", c = new String("hi"), d = c.intern();
+System.out.println((a == b) + " " + (a == c) + " " + (a == d) + " " + a.equals(c));
+// true false true true</code></pre>
+<h4>Overriding vs field hiding</h4>
+<pre><code>class P { int v = 1; void show() { System.out.println("P"); } }
+class Q extends P { int v = 2; void show() { System.out.println("Q"); } }
+P x = new Q();
+System.out.println(x.v);   // 1  (fields are NOT polymorphic: decided by reference type)
+x.show();                  // Q  (methods are: decided by actual object)</code></pre>
+<h4>Synchronized counter result</h4>
+<pre><code>// Two threads each call inc() 1000 times.
+// Without synchronized: result is often less than 2000 (lost updates, race condition).
+// With synchronized: always 2000, after t1.join(); t2.join();</code></pre>
+
+<h3>Swing: JList, JComboBox, JTable, JTabbedPane</h3>
+<pre><code>// JList inside a scroll pane
+DefaultListModel&lt;String&gt; model = new DefaultListModel&lt;&gt;();
+model.addElement("Java");  model.addElement("C++");
+JList&lt;String&gt; list = new JList&lt;&gt;(model);
+list.addListSelectionListener(e -&gt; {
+    if (!e.getValueIsAdjusting()) label.setText(list.getSelectedValue());
+});
+frame.add(new JScrollPane(list), BorderLayout.WEST);
+
+// JComboBox with ItemListener
+JComboBox&lt;String&gt; cb = new JComboBox&lt;&gt;(new String[]{"BCA", "BTech", "MCA"});
+cb.addItemListener(e -&gt; { if (e.getStateChange() == ItemEvent.SELECTED) label.setText((String) cb.getSelectedItem()); });
+
+// JTable with a model; rows can be added at runtime
+String[] cols = {"Roll", "Name", "Marks"};
+DefaultTableModel tm = new DefaultTableModel(cols, 0);
+JTable table = new JTable(tm);
+tm.addRow(new Object[]{1, "Asha", 88});
+frame.add(new JScrollPane(table), BorderLayout.CENTER);   // scroll pane shows headers
+int r = table.getSelectedRow();  if (r != -1) tm.removeRow(r);
+
+// JTabbedPane
+JTabbedPane tabs = new JTabbedPane();
+tabs.addTab("Home", new JPanel());  tabs.addTab("Settings", new JPanel());
+frame.add(tabs);</code></pre>
+<h4>Student entry form: text fields adding rows to a JTable</h4>
+<pre><code>class StudentApp extends JFrame {
+    JTextField roll = new JTextField(5), nm = new JTextField(10);
+    DefaultTableModel tm = new DefaultTableModel(new String[]{"Roll", "Name"}, 0);
+    StudentApp() {
+        JPanel top = new JPanel();
+        JButton add = new JButton("Add");
+        top.add(new JLabel("Roll")); top.add(roll); top.add(new JLabel("Name")); top.add(nm); top.add(add);
+        add.addActionListener(e -&gt; {
+            if (roll.getText().isBlank() || nm.getText().isBlank()) {
+                JOptionPane.showMessageDialog(this, "Fill all fields", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            tm.addRow(new Object[]{roll.getText(), nm.getText()});
+            roll.setText(""); nm.setText(""); roll.requestFocus();
+        });
+        add(top, BorderLayout.NORTH);  add(new JScrollPane(new JTable(tm)), BorderLayout.CENTER);
+        setSize(420, 300);  setDefaultCloseOperation(EXIT_ON_CLOSE);  setLocationRelativeTo(null);  setVisible(true);
+    }
+    public static void main(String[] a) { SwingUtilities.invokeLater(StudentApp::new); }
+}</code></pre>
+<h4>Drawing with Graphics</h4>
+<pre><code>class Canvas extends JPanel {
+    @Override protected void paintComponent(Graphics g) {
+        super.paintComponent(g);                 // clear the panel first
+        g.setColor(Color.BLUE);   g.fillRect(20, 20, 100, 60);
+        g.setColor(Color.RED);    g.drawOval(150, 20, 80, 80);
+        g.setColor(Color.BLACK);  g.drawLine(20, 120, 230, 120);
+        g.drawString("Hello Swing", 20, 150);
+    }
+}
+// frame.add(new Canvas());   call repaint() to redraw after data changes</code></pre>
+<h4>More dialogs and a timer</h4>
+<pre><code>int ans = JOptionPane.showConfirmDialog(this, "Exit?", "Confirm", JOptionPane.YES_NO_OPTION);
+if (ans == JOptionPane.YES_OPTION) System.exit(0);
+String in = JOptionPane.showInputDialog(this, "Enter your name:");
+Color c = JColorChooser.showDialog(this, "Pick", Color.WHITE);
+
+int[] n = {0};
+Timer timer = new Timer(1000, e -&gt; label.setText("Seconds: " + (++n[0])));   // javax.swing.Timer
+timer.start();     // fires an ActionEvent every 1000 ms on the event thread</code></pre>
+<div class="tip"><b>Swing tips for the exam:</b> build the GUI on the event thread with <code>SwingUtilities.invokeLater</code>; never run long loops inside <code>actionPerformed</code> (the window freezes); use <code>JScrollPane</code> for tables, lists and text areas; <code>JFrame</code> default layout is <code>BorderLayout</code>, <code>JPanel</code> default is <code>FlowLayout</code>; a component added with no region goes to CENTER.</div>
+</section>
+
+<section class="unit" id="explain" style="--c:var(--u4)">
+<h2>Explained in detail: Units I and II</h2>
+<p>Here the main programs are taken apart step by step. Read the code, then read what the computer does with each part. Units III, IV and Swing get the same treatment in the next round.</p>
+
+<h3>1. The Hello program, line by line</h3>
+<pre><code>import java.util.Scanner;
+
+public class Hello {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter name: ");
+        String name = sc.nextLine();
+        System.out.println("Hello, " + name);
+    }
+}</code></pre>
+<div class="tbl"><table><tr><th>Line</th><th>What it means and why it is there</th></tr>
+<tr><td><code>import java.util.Scanner;</code></td><td>Scanner lives in the package <code>java.util</code>. Without the import the compiler says "cannot find symbol". Classes in <code>java.lang</code> (String, System, Math) need no import.</td></tr>
+<tr><td><code>public class Hello</code></td><td>Every Java program is inside a class. <code>public</code> means other code can use it, and the file must then be named exactly <code>Hello.java</code> (same capital H).</td></tr>
+<tr><td><code>public static void main(String[] args)</code></td><td>The fixed doorway the JVM looks for. <code>public</code>: the JVM sits outside your class, so it needs access. <code>static</code>: the JVM calls it before any object exists, so it must belong to the class. <code>void</code>: it returns nothing to the JVM. <code>String[] args</code>: words typed after the class name on the command line.</td></tr>
+<tr><td><code>new Scanner(System.in)</code></td><td><code>System.in</code> is the keyboard stream. <code>new</code> builds a Scanner object that wraps it so you can read whole numbers, words and lines instead of raw bytes.</td></tr>
+<tr><td><code>System.out.print</code> vs <code>println</code></td><td><code>System</code> is a class, <code>out</code> is its static PrintStream field, <code>print</code> is a method. <code>println</code> adds a newline at the end, <code>print</code> does not, so the cursor stays after "Enter name: ".</td></tr>
+<tr><td><code>sc.nextLine()</code></td><td>Waits until the user presses Enter, then returns everything typed as one String.</td></tr>
+<tr><td><code>"Hello, " + name</code></td><td><code>+</code> with a String joins text (concatenation). If name is "Asha" the output is <code>Hello, Asha</code>.</td></tr></table></div>
+<p><b>What happens when you compile and run:</b> (1) <code>javac Hello.java</code> checks syntax and types and writes <code>Hello.class</code>. If any error exists, no .class file is made. (2) <code>java Hello</code> starts the JVM. Note you write the class name, not the file name, and no <code>.class</code>. (3) The class loader loads <code>Hello</code>, the verifier checks the bytecode, and the JVM calls <code>main</code>. (4) When <code>main</code> ends, the program ends.</p>
+<p><b>Common beginner errors:</b> file named <code>hello.java</code> but class is <code>Hello</code> (error: class Hello is public, should be declared in a file named Hello.java); missing semicolon; <code>string</code> instead of <code>String</code>; <code>Main</code> instead of <code>main</code> (error: no main method found).</p>
+
+<h3>2. Type conversion and casting, with the arithmetic</h3>
+<pre><code>int i = 100;
+double d = i;              // line A
+double x = 9.78;
+int n = (int) x;           // line B
+byte b = (byte) 300;       // line C
+byte p = 10, q = 20;
+byte r = (byte)(p * q);    // line D</code></pre>
+<p><b>Line A (widening).</b> An int (32 bit) fits easily inside a double (64 bit), so Java converts silently. <code>d</code> becomes <code>100.0</code>. No information is lost, so no cast is needed.</p>
+<p><b>Line B (narrowing).</b> A double may hold a fraction, an int cannot, so Java refuses to do it silently and demands the cast <code>(int)</code> as your promise that you accept the loss. The fractional part is <b>cut off, not rounded</b>: 9.78 becomes 9, and -9.78 becomes -9. Use <code>Math.round(x)</code> if you want 10.</p>
+<p><b>Line C (overflow).</b> A byte holds only -128 to 127. 300 in binary is <code>1 0010 1100</code> (9 bits). A cast keeps only the lowest 8 bits: <code>0010 1100</code> = 44. So <code>b</code> is 44. The rule: result = value mod 256, adjusted into the -128..127 range.</p>
+<p><b>Line D (promotion).</b> Before Java multiplies two bytes, it promotes both to int. <code>p * q</code> is therefore an int (200). Assigning an int to a byte needs a cast, which is why <code>byte r = p * q;</code> fails with "possible lossy conversion from int to byte". Here 200 is above 127, so the cast gives 200 - 256 = <b>-56</b>.</p>
+<p><b>Promotion rules in one list:</b> (1) byte, short and char become int. (2) If any operand is long, the whole expression is long. (3) Else if any is float, it is float. (4) Else if any is double, it is double.</p>
+<pre><code>char c = 'A';
+c = (char)(c + 1);         // c + 1 is an int (66); cast back gives 'B'
+int k = 5 / 2;             // 2    (integer division, fraction dropped)
+double m = 5 / 2;          // 2.0  (division done first as int, then widened)
+double n2 = 5 / 2.0;       // 2.5  (2.0 is double, so 5 is promoted)</code></pre>
+
+<h3>3. Operators: tracing <code>a++ + ++a</code></h3>
+<pre><code>int a = 5;
+int b = a++ + ++a;
+System.out.println(a + " " + b);</code></pre>
+<ol><li>Java reads left to right. <code>a++</code> is <b>post-increment</b>: it gives the current value (5) to the expression, then increases a to 6.</li><li><code>++a</code> is <b>pre-increment</b>: it increases a first (6 becomes 7), then gives 7 to the expression.</li><li>Expression is 5 + 7 = 12, so <code>b = 12</code>, and a is 7.</li><li>Output: <code>7 12</code>.</li></ol>
+<p><b>Short-circuit example:</b> in <code>if (x != 0 &amp;&amp; 10 / x &gt; 1)</code>, when x is 0 the left side is false, Java never evaluates the right side, so there is no divide-by-zero. With a single <code>&amp;</code> both sides always run and the program would crash.</p>
+
+<h3>4. switch: fall-through traced</h3>
+<pre><code>int day = 2;
+switch (day) {
+    case 1: System.out.println("Mon");
+    case 2: System.out.println("Tue");
+    case 3: System.out.println("Wed");  break;
+    default: System.out.println("Other");
+}</code></pre>
+<p>Java jumps straight to the matching <code>case 2</code> and prints <code>Tue</code>. There is no <code>break</code> there, so execution <b>falls through</b> into <code>case 3</code> and prints <code>Wed</code>; that <code>break</code> then leaves the switch. Output: <code>Tue</code> then <code>Wed</code>. If day were 1, the output would be Mon, Tue, Wed. Fall-through is useful when several cases share work (<code>case 'a': case 'e': case 'i': vowel++; break;</code>). The <code>default</code> runs only when nothing matches.</p>
+
+<h3>5. Loops and labeled break, traced</h3>
+<pre><code>outer:
+for (int i = 0; i &lt; 3; i++)
+    for (int k = 0; k &lt; 3; k++) {
+        if (k == 1) continue;
+        if (i == 2) break outer;
+        System.out.println(i + "," + k);
+    }</code></pre>
+<div class="tbl"><table><tr><th>i</th><th>k</th><th>What happens</th></tr><tr><td>0</td><td>0</td><td>neither condition true: prints <code>0,0</code></td></tr><tr><td>0</td><td>1</td><td><code>continue</code>: skip the print, go to k = 2</td></tr><tr><td>0</td><td>2</td><td>prints <code>0,2</code></td></tr><tr><td>1</td><td>0</td><td>prints <code>1,0</code></td></tr><tr><td>1</td><td>1</td><td>continue</td></tr><tr><td>1</td><td>2</td><td>prints <code>1,2</code></td></tr><tr><td>2</td><td>0</td><td><code>break outer</code>: leaves <b>both</b> loops at once; program continues after the loop</td></tr></table></div>
+<p>A plain <code>break</code> would only leave the inner loop. <b>Difference to remember:</b> <code>break</code> ends the loop, <code>continue</code> skips only the current round. <code>for</code> is used when the count is known, <code>while</code> checks before each round, <code>do-while</code> checks after, so it always runs once (menus, input validation).</p>
+
+<h3>6. Class, constructor and references: what memory looks like</h3>
+<pre><code>class Student {
+    private int roll;  private String name;
+    Student(int roll, String name) { this.roll = roll; this.name = name; }
+    void show() { System.out.println(roll + " " + name); }
+}
+Student s1 = new Student(1, "Asha");
+Student s2 = s1;
+s2.show();
+s1 = null;
+s2.show();</code></pre>
+<ol><li><b>Class vs object:</b> <code>Student</code> is a blueprint. It uses no memory for roll and name until you create an object.</li><li><code>new Student(1, "Asha")</code> does three things: reserves space on the <b>heap</b>, runs the constructor to fill the fields, and returns the object's address.</li><li>Inside the constructor, the parameter <code>roll</code> hides the field <code>roll</code>. <code>this.roll</code> means "the field of the object being built", and plain <code>roll</code> means the parameter. So <code>this.roll = roll</code> copies the argument into the field. Without <code>this</code>, you would assign the parameter to itself and the field would stay 0.</li><li><code>s1</code> is a <b>reference variable</b> on the stack. It stores the address, not the object.</li><li><code>Student s2 = s1;</code> copies the address. There is still <b>one object</b> and two names for it. Changing it through s2 is visible through s1.</li><li><code>s2.show()</code> prints <code>1 Asha</code>.</li><li><code>s1 = null;</code> removes only s1's link. The object has one remaining reference (s2), so it is not garbage. The second <code>s2.show()</code> still prints <code>1 Asha</code>.</li><li>Only when s2 also stops pointing at it (set to null or goes out of scope) can the garbage collector free it. Calling <code>s1.show()</code> after setting s1 to null throws <code>NullPointerException</code>.</li></ol>
+<p><b>Why private fields?</b> That is encapsulation: outside code cannot set <code>roll</code> to nonsense; it must go through methods where you can validate (<code>if (r &gt; 0) roll = r;</code>). If you write no constructor, Java supplies an empty default one; once you write any constructor, the default disappears, so <code>new Student()</code> would then be an error unless you add it.</p>
+
+<h3>7. Inheritance and polymorphism: why it prints Bark</h3>
+<pre><code>class Animal {
+    Animal() { System.out.println("Animal()"); }
+    void sound() { System.out.println("..."); }
+}
+class Dog extends Animal {
+    Dog() { System.out.println("Dog()"); }
+    @Override void sound() { System.out.println("Bark"); }
+    void fetch() { System.out.println("Fetching"); }
+}
+Animal x = new Dog();
+x.sound();
+// x.fetch();      // compile error
+((Dog) x).fetch(); // works</code></pre>
+<ol><li><code>new Dog()</code> starts the Dog constructor, whose first hidden step is <code>super()</code>. So <code>Animal()</code> prints first, then <code>Dog()</code>.</li><li><code>Animal x</code> is allowed because a Dog <b>is an</b> Animal (upcasting, automatic and always safe).</li><li><code>x.sound()</code>: at compile time the compiler only checks that class Animal has a <code>sound()</code> method. At run time the JVM looks at the <b>actual object</b>, a Dog, and runs Dog's version. Output: <code>Bark</code>. This is <b>dynamic method dispatch</b>, the basis of runtime polymorphism.</li><li><code>x.fetch()</code> fails to compile because the reference type Animal does not have fetch. The cast <code>(Dog) x</code> tells the compiler to treat it as a Dog. If x really held a Cat, the cast would throw <code>ClassCastException</code>, so check with <code>if (x instanceof Dog)</code> first.</li></ol>
+<p><b>Why it is useful:</b> one array <code>Animal[] zoo = { new Dog(), new Cat() };</code> and one loop <code>for (Animal a : zoo) a.sound();</code> gives each animal its own sound without any <code>if</code> chain, and adding a new animal needs no change to the loop.</p>
+
+<h3>8. Abstract class: worked example with output</h3>
+<pre><code>abstract class Shape {
+    abstract double area();
+    void info() { System.out.println("Area = " + area()); }
+}
+class Circle extends Shape {
+    double r;  Circle(double r) { this.r = r; }
+    double area() { return Math.PI * r * r; }
+}
+class Rect extends Shape {
+    double w, h;  Rect(double w, double h) { this.w = w; this.h = h; }
+    double area() { return w * h; }
+}
+Shape[] list = { new Circle(2), new Rect(3, 4) };
+for (Shape s : list) s.info();</code></pre>
+<p><code>Shape</code> says "every shape has an area" but cannot say how to compute it, so <code>area()</code> has no body. <code>new Shape()</code> is a compile error because an object with a missing method makes no sense. Each child must provide <code>area()</code> or itself be abstract. The ready-made <code>info()</code> method is shared by all children, and it calls <code>area()</code>, which resolves to the right version at run time. Output: <code>Area = 12.566370614359172</code> then <code>Area = 12.0</code>.</p>
+</section>
+
+<section class="unit" id="swingx" style="--c:var(--u5)">
+<h2>Swing, JFrame and ActionListener explained properly</h2>
+<p>This is the full walkthrough of the topic your teacher added. Read it in order: the window first, then events, then a complete program broken down line by line.</p>
+
+<h3>1. What Swing is and where it sits</h3>
+<p>A <b>GUI</b> (graphical user interface) has windows, buttons, text boxes and menus. Java offers two toolkits. <b>AWT</b> (<code>java.awt</code>, 1995) asks the operating system to draw each button, so a button looks different on Windows and Mac, and each component uses OS resources (<i>heavyweight</i>). <b>Swing</b> (<code>javax.swing</code>, from Java 1.2) draws the components itself in Java, so they look the same everywhere and are <i>lightweight</i>. Swing is built <b>on top of</b> AWT: it still uses AWT's layout managers, colours, fonts and, most importantly, the AWT <b>event classes</b> in <code>java.awt.event</code>. That is why a Swing program imports both <code>javax.swing.*</code> and <code>java.awt.*</code> / <code>java.awt.event.*</code>.</p>
+<pre><code>Object
+ └ Component            (java.awt: anything with a screen position)
+    └ Container         (can hold other components)
+       ├ Window → Frame → JFrame     (top-level window)
+       └ JComponent                  (base of all Swing parts)
+          ├ JPanel      (a plain box to group components)
+          ├ JLabel      (text or icon, not editable)
+          ├ JButton     (clickable)
+          ├ JTextField  (one line of input)
+          ├ JTextArea   (many lines)
+          ├ JCheckBox, JRadioButton, JComboBox, JList, JTable ...</code></pre>
+<p>Two kinds of containers matter. <b>Top-level containers</b> (<code>JFrame</code>, <code>JDialog</code>) are real windows and can stand alone. <b>Intermediate containers</b> (<code>JPanel</code>, <code>JScrollPane</code>) sit inside a window to organise components. Every other component (button, label) must be placed inside a container to appear.</p>
+
+<h3>2. A window: JFrame line by line</h3>
+<pre><code>import javax.swing.*;
+
+public class MyFrame {
+    public static void main(String[] args) {
+        JFrame f = new JFrame("My First Window");
+        f.setSize(400, 300);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+    }
+}</code></pre>
+<div class="tbl"><table><tr><th>Line</th><th>Explanation</th></tr>
+<tr><td><code>new JFrame("My First Window")</code></td><td>Creates the window object in memory with the title shown in the title bar. It is <b>not</b> on screen yet and it is 0 x 0 pixels.</td></tr>
+<tr><td><code>f.setSize(400, 300)</code></td><td>Width 400 pixels, height 300 pixels. Without a size (or <code>pack()</code>) you get a tiny invisible window.</td></tr>
+<tr><td><code>setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</code></td><td>Decides what the X button does. By default the window only <b>hides</b> and the program keeps running invisibly in the background. <code>EXIT_ON_CLOSE</code> ends the program. Other values: <code>HIDE_ON_CLOSE</code>, <code>DISPOSE_ON_CLOSE</code>, <code>DO_NOTHING_ON_CLOSE</code>.</td></tr>
+<tr><td><code>f.setVisible(true)</code></td><td>Shows the window. Do this <b>last</b>, after adding all components, otherwise the screen may show an empty frame.</td></tr></table></div>
+<p>Useful extras: <code>setLocationRelativeTo(null)</code> centres the window; <code>setResizable(false)</code> fixes the size; <code>setLocation(x, y)</code> places it; <code>pack()</code> sizes the window to fit its components; <code>getContentPane().setBackground(Color.CYAN)</code> changes the background (the content pane is the area inside the frame where components go; <code>f.add(...)</code> adds to it automatically).</p>
+<p><b>Two ways to write a GUI program:</b> (a) create a <code>JFrame</code> object inside main and add things to it (above), or (b) make your own class that <code>extends JFrame</code>, build everything in its constructor, and just write <code>new MyApp();</code> in main. Method (b) is the style used in most exam programs, because the class itself <i>is</i> the window and can also implement <code>ActionListener</code>.</p>
+
+<h3>3. The delegation event model</h3>
+<p>Clicking a button must make something happen. Java handles this with three roles:</p>
+<ul><li><b>Event source</b>: the component the user touches (a <code>JButton</code>).</li><li><b>Event object</b>: a small object created automatically that describes what happened. For a button click it is an <code>ActionEvent</code>; it knows its source, the button's text and the time.</li><li><b>Event listener</b>: an object that has <b>promised</b> (by implementing an interface) to have a method ready for that event. For clicks the interface is <code>ActionListener</code> with exactly one method: <code>void actionPerformed(ActionEvent e)</code>.</li></ul>
+<p>The source <b>delegates</b> (hands over) the handling to the listener; the button itself contains no code about what to do. Flow of one click:</p>
+<ol><li>At setup, your code calls <code>button.addActionListener(listener)</code>. The button stores the listener in its list.</li><li>The user clicks. The OS tells the Java GUI system.</li><li>Swing creates an <code>ActionEvent</code> and puts it in the <b>event queue</b>.</li><li>The <b>Event Dispatch Thread (EDT)</b>, the one thread that runs all GUI code, takes it from the queue.</li><li>The EDT calls <code>actionPerformed(e)</code> on every registered listener of that button.</li><li>Your code runs, usually reads text fields and updates labels. When it returns, the EDT waits for the next event.</li></ol>
+<p><b>Three steps every time (memorise for exams):</b> (1) import <code>java.awt.event.*</code> and make a class implement <code>ActionListener</code>; (2) write the <code>actionPerformed</code> method; (3) register: <code>button.addActionListener(this)</code>. If step 3 is forgotten, the button does nothing and there is no error message.</p>
+<h4>Useful ActionEvent methods</h4>
+<div class="tbl"><table><tr><th>Method</th><th>Returns</th></tr><tr><td><code>e.getSource()</code></td><td>The actual object clicked (compare with <code>==</code> to tell buttons apart)</td></tr><tr><td><code>e.getActionCommand()</code></td><td>The button's label text, e.g. "Add" (compare with <code>.equals()</code>)</td></tr><tr><td><code>e.getWhen()</code></td><td>Time of the event in milliseconds</td></tr></table></div>
+
+<h3>4. Complete program: adder, explained part by part</h3>
+<pre><code>import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Adder extends JFrame implements ActionListener {
+    JTextField t1 = new JTextField(8), t2 = new JTextField(8);
+    JLabel result = new JLabel("Result: ");
+    JButton add = new JButton("Add"), clear = new JButton("Clear");
+
+    Adder() {
+        setTitle("Adder");
+        setLayout(new FlowLayout());
+        add(new JLabel("A:"));  add(t1);
+        add(new JLabel("B:"));  add(t2);
+        add(add);  add(clear);  add(result);
+        add.addActionListener(this);
+        clear.addActionListener(this);
+        setSize(350, 150);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setVisible(true);
+    }
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == add) {
+            try {
+                int s = Integer.parseInt(t1.getText()) + Integer.parseInt(t2.getText());
+                result.setText("Result: " + s);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Enter valid numbers");
+            }
+        } else if (e.getSource() == clear) {
+            t1.setText("");  t2.setText("");  result.setText("Result: ");
+        }
+    }
+    public static void main(String[] a) {
+        SwingUtilities.invokeLater(Adder::new);
+    }
+}</code></pre>
+<h4>Part 1: the class header</h4>
+<p><code>extends JFrame</code> makes <code>Adder</code> a window, so methods like <code>setTitle</code> and <code>add</code> can be called directly without a variable name. <code>implements ActionListener</code> says "objects of this class can handle button clicks" and obliges you to write <code>actionPerformed</code>; leaving it out is a compile error ("Adder is not abstract and does not override abstract method actionPerformed").</p>
+<h4>Part 2: the fields</h4>
+<p>The components are declared as <b>instance variables</b> (outside any method), not as locals inside the constructor, because <code>actionPerformed</code> is a different method and must be able to reach <code>t1</code>, <code>t2</code> and <code>result</code>. <code>new JTextField(8)</code> makes a box about 8 characters wide. <code>new JLabel("Result: ")</code> is text the program can change later with <code>setText</code>.</p>
+<h4>Part 3: the constructor builds the screen</h4>
+<ul><li><code>setLayout(new FlowLayout())</code>: components are placed left to right, wrapping to the next row when the window is narrow, like words in a paragraph.</li><li><code>add(new JLabel("A:"))</code> adds a label that is never used again, so it needs no variable. Notice <code>add(add)</code>: the first <code>add</code> is the <b>method</b> of JFrame, the second is the <b>JButton variable</b> named add. It works but is confusing; naming the button <code>addBtn</code> is better.</li><li><code>add.addActionListener(this)</code>: <code>this</code> is the Adder window itself. The line means "when this button is clicked, call <code>actionPerformed</code> on this window". The same is done for <code>clear</code>, so <b>both buttons call the same method</b> and the method must work out which one was pressed.</li><li>Size, close operation, centring and <code>setVisible(true)</code> come last.</li></ul>
+<h4>Part 4: actionPerformed</h4>
+<p><code>e.getSource() == add</code> compares object <b>references</b>: true only if the event came from that very button, which is exactly what <code>==</code> is for here. Inside, <code>t1.getText()</code> returns the text as a <b>String</b> (even if the user typed 5), so <code>Integer.parseInt</code> converts it to an int. Without it, <code>"5" + "7"</code> would give <code>"57"</code>, not 12. If the box is empty or has letters, <code>parseInt</code> throws <code>NumberFormatException</code>; the <code>catch</code> shows a message dialog instead of crashing. <code>JOptionPane.showMessageDialog(this, ...)</code>: <code>this</code> makes the dialog appear centred over the window.</p>
+<h4>Part 5: main</h4>
+<p>Swing components are not thread-safe, so they should be created on the Event Dispatch Thread. <code>SwingUtilities.invokeLater(Adder::new)</code> queues "create an Adder" for the EDT. <code>Adder::new</code> is a method reference meaning the same as <code>() -&gt; new Adder()</code>. In many exam answers you will simply see <code>new Adder();</code>, which also works for small programs.</p>
+<h4>Trace: user types 12 and 30 and clicks Add</h4>
+<ol><li>t1 holds "12", t2 holds "30".</li><li>Click on Add: an ActionEvent with source = add is queued, then the EDT calls <code>actionPerformed</code>.</li><li><code>e.getSource() == add</code> is true. <code>parseInt("12")</code> = 12, <code>parseInt("30")</code> = 30, <code>s</code> = 42.</li><li><code>result.setText("Result: 42")</code>; Swing repaints the label automatically.</li><li>Click on Clear: the <code>else if</code> branch empties both boxes and resets the label.</li><li>Type "abc" and click Add: <code>parseInt</code> throws, the catch shows the dialog and <code>result</code> is left unchanged.</li></ol>
+
+<h3>5. The three ways to write a listener, compared</h3>
+<pre><code>// (a) The window implements the interface (shown above). Good for few buttons.
+btn.addActionListener(this);
+
+// (b) Anonymous inner class: a nameless class written in place. Good for one button.
+btn.addActionListener(new ActionListener() {
+    @Override public void actionPerformed(ActionEvent e) {
+        label.setText("Clicked");
+    }
+});
+
+// (c) Lambda (Java 8+): shortest; only works because ActionListener has ONE method.
+btn.addActionListener(e -&gt; label.setText("Clicked"));</code></pre>
+<p>In (a) one method serves many buttons, so you need an <code>if / else if</code> chain. In (b) and (c) each button has its own handler, so no chain is needed, but the code is spread out. Inside a lambda or anonymous class you can use a variable from the enclosing method only if it is <code>final</code> or never changed afterwards (<i>effectively final</i>).</p>
+
+<h3>6. Layout managers in detail</h3>
+<p>A layout manager decides the size and position of components when the window is resized. You choose it with <code>setLayout(...)</code>.</p>
+<pre><code>FlowLayout (JPanel default)      BorderLayout (JFrame default)     GridLayout(2, 3)
+[A] [B] [C] [D]                  +-----------NORTH----------+      [1] [2] [3]
+[E] [F]  (wraps when full)       | WEST |  CENTER  | EAST   |      [4] [5] [6]
+                                 +-----------SOUTH----------+      (all cells equal size)</code></pre>
+<ul><li><b>FlowLayout</b>: keeps each component's preferred size, centred by default; options <code>FlowLayout.LEFT</code>, gaps <code>new FlowLayout(FlowLayout.LEFT, 10, 5)</code>.</li><li><b>BorderLayout</b>: five regions, <code>frame.add(comp, BorderLayout.NORTH)</code>. CENTER takes all leftover space; NORTH/SOUTH stretch across the width, WEST/EAST stretch down the height. Adding two components to the same region replaces the first one, a classic mistake.</li><li><b>GridLayout(rows, cols, hgap, vgap)</b>: equal cells filled row by row; good for calculators and keypads.</li><li><b>null layout</b> (<code>setLayout(null)</code>): you position everything with <code>setBounds(x, y, width, height)</code>. It is simple for exams but does not adapt to resizing or different screens.</li><li><b>Nesting:</b> real screens combine layouts: a <code>JPanel</code> with GridLayout for the buttons, placed in the CENTER of a BorderLayout frame, with a text field in NORTH (the calculator program does exactly this).</li></ul>
+
+<h3>7. Common mistakes and how to spot them</h3>
+<div class="tbl"><table><tr><th>Symptom</th><th>Cause and fix</th></tr>
+<tr><td>Button does nothing</td><td>Forgot <code>addActionListener</code>, or registered the wrong object.</td></tr>
+<tr><td>Compile error about <code>actionPerformed</code></td><td>Forgot to implement it, wrong signature (it must be <code>public void actionPerformed(ActionEvent e)</code>), or missing <code>import java.awt.event.*</code>.</td></tr>
+<tr><td>Empty or tiny window</td><td>Forgot <code>setSize</code>, or called <code>setVisible(true)</code> before adding components.</td></tr>
+<tr><td>Program does not stop after closing</td><td>Missing <code>EXIT_ON_CLOSE</code>.</td></tr>
+<tr><td>Wrong result like "57" instead of 12</td><td>Forgot to convert the text with <code>Integer.parseInt</code>.</td></tr>
+<tr><td>Component not visible with null layout</td><td>Forgot <code>setBounds</code>.</td></tr>
+<tr><td>Window freezes</td><td>A long loop or <code>Thread.sleep</code> inside <code>actionPerformed</code> blocks the EDT; use a <code>Timer</code> or a separate thread.</td></tr>
+<tr><td><code>NullPointerException</code> in the handler</td><td>Component declared but never created with <code>new</code>.</td></tr></table></div>
+<div class="tip"><b>Answer template for "Explain event handling in Java" (5 marks):</b> define event, source and listener; name the delegation event model; list the three steps (implement the interface, override the method, register); show the short <code>JButton</code> + <code>ActionListener</code> program above; mention <code>ActionEvent</code>, <code>getSource()</code> and <code>getActionCommand()</code>.</div>
+</section>
+
+<section class="unit" id="u3x" style="--c:var(--u3)">
+<h2>Unit III explained: exceptions and threads</h2>
+
+<h3>1. try, catch, finally: following the flow</h3>
+<pre><code>public class Flow {
+    static int divide(int a, int b) {
+        try {
+            System.out.println("1 start");
+            int r = a / b;
+            System.out.println("2 result " + r);
+            return r;
+        } catch (ArithmeticException e) {
+            System.out.println("3 caught: " + e.getMessage());
+            return -1;
+        } finally {
+            System.out.println("4 finally");
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(divide(10, 2));
+        System.out.println(divide(10, 0));
+    }
+}</code></pre>
+<p><b>Call divide(10, 2) (no error):</b> prints <code>1 start</code>, then <code>2 result 5</code>. <code>return r</code> prepares to leave, but <code>finally</code> always runs before the method really returns, so <code>4 finally</code> prints. The catch block is skipped. Then <code>main</code> prints <code>5</code>.</p>
+<p><b>Call divide(10, 0) (error):</b> prints <code>1 start</code>. Java evaluates <code>10 / 0</code>; integer division by zero makes the JVM create an <code>ArithmeticException</code> object (message "/ by zero") and <b>throw</b> it. The rest of the try block (line 2) is <b>skipped</b>. The JVM looks for a catch whose type matches: <code>ArithmeticException</code> matches, so <code>3 caught: / by zero</code> prints, <code>return -1</code> is prepared, <code>finally</code> prints <code>4 finally</code>, and main prints <code>-1</code>. Note that dividing doubles (<code>10.0 / 0</code>) does <b>not</b> throw; it gives <code>Infinity</code>.</p>
+<p><b>Full output:</b> <code>1 start, 2 result 5, 4 finally, 5, 1 start, 3 caught: / by zero, 4 finally, -1</code>.</p>
+<h4>Rules about catch blocks</h4>
+<ul><li>Java checks catch blocks <b>top to bottom</b> and runs only the first match. Put the specific type before the general one: <code>catch (ArithmeticException e)</code> then <code>catch (Exception e)</code>. The reverse order is a compile error because the second block could never be reached.</li><li>One try can have many catches, or a multi-catch <code>catch (A | B e)</code> (the types must not be parent and child).</li><li>A try needs at least one catch <b>or</b> a finally.</li><li><code>finally</code> is for cleanup (closing files, releasing locks). It runs whether or not an exception happened. The only ways to skip it: <code>System.exit()</code> or the JVM crashing.</li><li>If no catch matches, the exception travels up to the calling method, then its caller, and so on. If it reaches <code>main</code> and is still uncaught, the program prints a <b>stack trace</b> and the thread dies.</li></ul>
+
+<h3>2. throw, throws and a custom exception</h3>
+<pre><code>class AgeException extends Exception {
+    AgeException(String message) { super(message); }
+}
+class Voter {
+    static void register(String name, int age) throws AgeException {
+        if (age &lt; 18)
+            throw new AgeException(name + " is under 18");
+        System.out.println(name + " registered");
+    }
+    public static void main(String[] args) {
+        try {
+            register("Ravi", 20);
+            register("Mia", 15);
+            register("Sam", 30);
+        } catch (AgeException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+<ol><li><b>The exception class.</b> <code>extends Exception</code> makes it a <b>checked</b> exception, so the compiler forces callers to handle it. (<code>extends RuntimeException</code> would make it unchecked.) The constructor passes the message up with <code>super(message)</code>; that is what <code>getMessage()</code> later returns. By convention the class name ends with "Exception".</li><li><b><code>throws AgeException</code></b> in the method heading is a <b>warning label</b> to callers: "this method may throw this; you must deal with it". If you remove it, the compiler reports "unreported exception AgeException; must be caught or declared to be thrown".</li><li><b><code>throw new AgeException(...)</code></b> is the <b>action</b>: it creates the object and throws it right now, ending the method at that line.</li><li><b>Run.</b> <code>register("Ravi", 20)</code> passes the check and prints <code>Ravi registered</code>. <code>register("Mia", 15)</code> throws, so control jumps to the catch: <code>Error: Mia is under 18</code>. The third call <b>never runs</b> because once an exception leaves the try block, the remaining statements inside it are skipped.</li></ol>
+<div class="tbl"><table><tr><th>throw</th><th>throws</th></tr><tr><td>A statement that actually throws one exception object</td><td>A clause in the method heading declaring possible exceptions</td></tr><tr><td>Used inside a method body</td><td>Used in the method signature</td></tr><tr><td><code>throw new X();</code> (one object)</td><td><code>throws X, Y</code> (one or more types)</td></tr></table></div>
+
+<h3>3. Creating threads: why start(), not run()</h3>
+<pre><code>class Printer extends Thread {
+    String tag;
+    Printer(String tag) { this.tag = tag; }
+    @Override public void run() {
+        for (int i = 1; i &lt;= 3; i++) {
+            System.out.println(tag + " " + i);
+            try { Thread.sleep(100); } catch (InterruptedException e) { }
+        }
+    }
+}
+public class Demo {
+    public static void main(String[] args) throws InterruptedException {
+        Printer a = new Printer("A");
+        Printer b = new Printer("B");
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println("Done");
+    }
+}</code></pre>
+<ul><li><b><code>run()</code></b> holds the work the thread will do. Overriding it is the whole job of <code>extends Thread</code>.</li><li><b><code>a.start()</code></b> asks the JVM to create a <b>new thread of execution</b> and call <code>run()</code> in it, then returns immediately. Calling <code>a.run()</code> instead would just be an ordinary method call on the <i>main</i> thread: no concurrency at all, A would finish completely before B began. Calling <code>start()</code> twice on one thread throws <code>IllegalThreadStateException</code>.</li><li><b><code>Thread.sleep(100)</code></b> pauses the current thread for 100 ms so the other can run. It throws the checked <code>InterruptedException</code>, hence the try/catch.</li><li><b><code>join()</code></b> makes the calling thread (main) wait until that thread has died. Without the two joins, "Done" could print while A and B are still running.</li></ul>
+<p><b>Possible output:</b> <code>A 1, B 1, A 2, B 2, A 3, B 3, Done</code>. The A/B interleaving can differ every run (e.g. B 1 first), because the OS scheduler decides; only "Done" is guaranteed last, thanks to join. Never claim a fixed order for unsynchronized threads in an exam.</p>
+<h4>Runnable version and which to choose</h4>
+<pre><code>class Job implements Runnable {
+    public void run() { System.out.println(Thread.currentThread().getName()); }
+}
+Thread t1 = new Thread(new Job(), "Worker-1");   // Runnable + name
+Thread t2 = new Thread(new Job(), "Worker-2");
+t1.start();  t2.start();</code></pre>
+<p>Use <code>Runnable</code> when your class already extends another class (Java allows only one parent) or when you want one job object shared by several threads. It also separates "the task" from "the thread that runs it". Use <code>extends Thread</code> only for quick examples.</p>
+<h4>Priorities and states</h4>
+<p>Priority is a number 1 (<code>MIN_PRIORITY</code>) to 10 (<code>MAX_PRIORITY</code>), default 5 (<code>NORM_PRIORITY</code>); a child thread inherits its parent's priority. It is only a <b>hint</b> to the scheduler: a higher-priority thread is <i>more likely</i> to run first, not guaranteed, and results differ between operating systems. A thread goes New (object created) → Runnable (after <code>start()</code>, waiting for CPU) → Running → Blocked/Waiting (sleeping, waiting for a lock, <code>wait()</code>, <code>join()</code>) → back to Runnable → Terminated (<code>run()</code> ended).</p>
+
+<h3>4. Synchronization: the race condition, traced</h3>
+<pre><code>class Counter {
+    private int c = 0;
+    void inc() { c++; }                 // not safe
+    // synchronized void inc() { c++; } // safe
+    int get() { return c; }
+}
+public class Race {
+    public static void main(String[] args) throws InterruptedException {
+        Counter k = new Counter();
+        Runnable job = () -&gt; { for (int i = 0; i &lt; 1000; i++) k.inc(); };
+        Thread t1 = new Thread(job), t2 = new Thread(job);
+        t1.start(); t2.start();
+        t1.join();  t2.join();
+        System.out.println(k.get());     // expected 2000
+    }
+}</code></pre>
+<p><b>Why <code>c++</code> is dangerous:</b> it looks like one step but is three: (1) read c, (2) add 1, (3) write back. Two threads can interleave them:</p>
+<div class="tbl"><table><tr><th>Step</th><th>Thread 1</th><th>Thread 2</th><th>c in memory</th></tr><tr><td>1</td><td>reads c (0)</td><td></td><td>0</td></tr><tr><td>2</td><td></td><td>reads c (0)</td><td>0</td></tr><tr><td>3</td><td>writes 1</td><td></td><td>1</td></tr><tr><td>4</td><td></td><td>writes 1</td><td>1</td></tr></table></div>
+<p>Two increments happened but c rose by only 1: a <b>lost update</b>. Over 2000 increments the program often prints something like 1873. This is a <b>race condition</b>: the result depends on thread timing.</p>
+<p><b>The fix:</b> <code>synchronized</code>. Every Java object has a hidden <b>lock (monitor)</b>. A thread must own the lock to enter a synchronized method of that object; others wait (Blocked) until it is released on exit. So the read-add-write sequence becomes <b>atomic</b> (cannot be interrupted by another thread using the same object) and the answer is always 2000. A synchronized <b>block</b> locks only the critical part and lets you choose the lock: <code>synchronized (this) { c++; }</code>. Cost: synchronization is slower and limits parallelism, so lock only what is shared and keep it short. <code>static synchronized</code> methods lock the <b>class</b>, not an object.</p>
+
+<h3>5. Inter-thread communication: producer and consumer, step by step</h3>
+<pre><code>class Buffer {
+    private int item;  private boolean has = false;
+    synchronized void put(int v) throws InterruptedException {
+        while (has) wait();
+        item = v;  has = true;
+        System.out.println("Put " + v);
+        notify();
+    }
+    synchronized int get() throws InterruptedException {
+        while (!has) wait();
+        has = false;
+        System.out.println("Got " + item);
+        notify();
+        return item;
+    }
+}
+public class PC {
+    public static void main(String[] args) {
+        Buffer b = new Buffer();
+        new Thread(() -&gt; { try { for (int i = 1; i &lt;= 3; i++) b.put(i); } catch (InterruptedException e) { } }).start();
+        new Thread(() -&gt; { try { for (int i = 1; i &lt;= 3; i++) b.get(); } catch (InterruptedException e) { } }).start();
+    }
+}</code></pre>
+<p><b>The problem:</b> the buffer holds <b>one</b> item. The producer must not put a second value before the consumer takes the first, and the consumer must not read before anything exists. Merely locking is not enough; the threads must <b>signal each other</b>. That is what <code>wait()</code>, <code>notify()</code> and <code>notifyAll()</code> do. All three are methods of <code>Object</code> and may be called only while holding the lock (inside synchronized code), otherwise <code>IllegalMonitorStateException</code>.</p>
+<ul><li><b><code>wait()</code></b>: the thread <b>releases the lock</b> and sleeps until another thread calls notify on the same object.</li><li><b><code>notify()</code></b>: wakes <b>one</b> waiting thread (<code>notifyAll()</code> wakes all). The woken thread must still re-acquire the lock before it continues.</li></ul>
+<p><b>Trace:</b> (1) Producer calls <code>put(1)</code>: has is false, so it skips the loop, stores 1, sets has = true, prints <code>Put 1</code>, calls notify (nobody waiting yet). (2) Producer tries <code>put(2)</code>: has is true, so <code>wait()</code>; it releases the lock and sleeps. (3) Consumer calls <code>get()</code>: has is true, so it skips the loop, sets has = false, prints <code>Got 1</code>, calls notify, which wakes the producer. (4) Producer wakes, re-checks has (now false), exits the loop and stores 2. This alternation continues, giving <code>Put 1, Got 1, Put 2, Got 2, Put 3, Got 3</code>.</p>
+<p><b>Why <code>while</code> and not <code>if</code>?</b> A woken thread should <b>re-check the condition</b>: another thread may have changed it before this one got the lock again, and the JVM allows rare <i>spurious wakeups</i>. With <code>if</code>, the thread would continue on a stale assumption.</p>
+<div class="tbl"><table><tr><th>sleep(ms)</th><th>wait()</th></tr><tr><td>Method of <code>Thread</code></td><td>Method of <code>Object</code></td></tr><tr><td>Keeps holding the lock while sleeping</td><td>Releases the lock while waiting</td></tr><tr><td>Wakes by itself after the time</td><td>Wakes on notify/notifyAll (or timeout if given)</td></tr><tr><td>Can be called anywhere</td><td>Only inside synchronized code</td></tr></table></div>
+
+<h3>6. Deadlock: how it happens and how to cure it</h3>
+<pre><code>public class Dead {
+    static final Object A = new Object(), B = new Object();
+    static void pause() { try { Thread.sleep(100); } catch (InterruptedException e) { } }
+    public static void main(String[] args) {
+        new Thread(() -&gt; {
+            synchronized (A) { System.out.println("T1 has A"); pause();
+                synchronized (B) { System.out.println("T1 has A and B"); } }
+        }).start();
+        new Thread(() -&gt; {
+            synchronized (B) { System.out.println("T2 has B"); pause();
+                synchronized (A) { System.out.println("T2 has A and B"); } }
+        }).start();
+    }
+}</code></pre>
+<ol><li>T1 locks A and prints <code>T1 has A</code>; T2 locks B and prints <code>T2 has B</code>.</li><li>Both sleep 100 ms, which makes sure the other has taken its first lock.</li><li>T1 now needs B, but T2 holds it. T2 needs A, but T1 holds it.</li><li>Each waits for a lock the other will never release. The program <b>hangs forever</b>; the messages "has A and B" never appear.</li></ol>
+<p><b>Four conditions for deadlock (all must hold):</b> <i>mutual exclusion</i> (a lock has one owner), <i>hold and wait</i> (a thread keeps one lock while asking for another), <i>no preemption</i> (locks cannot be taken away), <i>circular wait</i> (A waits for B, B waits for A).</p>
+<p><b>Cure:</b> break one condition. The usual one is a <b>fixed lock order</b>: make both threads lock A first, then B. Then whoever gets A also gets B, and the other simply waits. Other ideas: hold fewer locks at once, use <code>tryLock</code> with a timeout (<code>java.util.concurrent.locks</code>), or avoid nested locks. Java does not detect or fix deadlock automatically; <code>jstack</code> can show it. Related problems: <b>starvation</b> (a thread never gets the CPU or lock) and <b>livelock</b> (threads keep reacting to each other without progress).</p>
+<div class="tip"><b>Answer template for "Explain exception handling" (5 marks):</b> define exception; draw the Throwable → Error / Exception → RuntimeException tree; five keywords (<code>try, catch, finally, throw, throws</code>) with one line each; checked vs unchecked; then the divide program with its output.</div>
+</section>
+
+<section class="unit" id="u4x" style="--c:var(--u4)">
+<h2>Unit IV explained: files and streams</h2>
+
+<h3>1. The big picture: what a stream is</h3>
+<p>A <b>stream</b> is a one-way flow of data between your program and a source or destination (file, keyboard, network). Input streams <b>read</b> into the program; output streams <b>write</b> out of it. Java splits them by the unit of data:</p>
+<div class="tbl"><table><tr><th></th><th>Reads</th><th>Writes</th><th>Use for</th></tr><tr><td>Byte streams</td><td><code>InputStream</code>, <code>FileInputStream</code></td><td><code>OutputStream</code>, <code>FileOutputStream</code></td><td>Anything: images, PDFs, audio, any file you only copy</td></tr><tr><td>Character streams</td><td><code>Reader</code>, <code>FileReader</code>, <code>BufferedReader</code></td><td><code>Writer</code>, <code>FileWriter</code>, <code>PrintWriter</code></td><td>Text files; they convert bytes to Unicode characters for you</td></tr></table></div>
+<p><b>Wrapping (decorator pattern):</b> streams are built in layers. A <code>FileReader</code> knows how to reach the file; wrapping it in a <code>BufferedReader</code> adds speed and <code>readLine()</code>. Each outer stream adds one ability: <code>new BufferedReader(new FileReader("a.txt"))</code> reads as "a buffered reader <i>of</i> a file reader <i>of</i> a.txt". Closing the outer stream closes everything inside it.</p>
+
+<h3>2. The File class: line by line</h3>
+<pre><code>import java.io.*;
+public class FileInfo {
+    public static void main(String[] args) throws IOException {
+        File f = new File("notes.txt");
+        if (f.exists()) {
+            System.out.println("Name: " + f.getName());
+            System.out.println("Path: " + f.getAbsolutePath());
+            System.out.println("Size: " + f.length() + " bytes");
+            System.out.println("Readable: " + f.canRead());
+        } else {
+            f.createNewFile();
+            System.out.println("Created");
+        }
+        File d = new File("mydir");
+        d.mkdir();
+        for (String n : new File(".").list()) System.out.println(n);
+    }
+}</code></pre>
+<ul><li><code>new File("notes.txt")</code> does <b>not</b> create a file or open it. It is only an object representing a <b>path name</b>, which may or may not exist on disk. That is why <code>exists()</code> is useful.</li><li>A relative path like <code>notes.txt</code> is looked up in the <b>current working directory</b> (the folder you ran <code>java</code> from). <code>getAbsolutePath()</code> shows where that really is.</li><li><code>createNewFile()</code> makes an empty file and returns <code>true</code> if it was new. It can throw <code>IOException</code>, so main declares <code>throws IOException</code>.</li><li><code>mkdir()</code> makes one folder; <code>mkdirs()</code> makes a whole chain (<code>a/b/c</code>).</li><li><code>list()</code> returns the names inside a directory as a String array; <code>listFiles()</code> returns <code>File</code> objects, so you can test <code>isDirectory()</code> on each. <code>"."</code> means the current folder.</li><li><code>delete()</code> removes a file or an <b>empty</b> folder and returns true or false. <code>renameTo(File)</code> renames or moves.</li><li>The <code>File</code> class cannot read or write contents; for that you need streams. On Windows write paths as <code>"C:\\data\\a.txt"</code> (escaped backslashes) or use forward slashes.</li></ul>
+
+<h3>3. Writing text: FileWriter</h3>
+<pre><code>import java.io.*;
+public class WriteDemo {
+    public static void main(String[] args) {
+        try (FileWriter fw = new FileWriter("a.txt")) {
+            fw.write("Hello\n");
+            fw.write("Java");
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+<ol><li><code>new FileWriter("a.txt")</code> opens the file for writing. If it does not exist it is <b>created</b>; if it exists it is <b>erased</b> (overwritten) immediately. To keep the old content use <code>new FileWriter("a.txt", true)</code>, where <code>true</code> means append.</li><li><code>fw.write("Hello\n")</code> sends characters; <code>\n</code> is the line break. Unlike <code>println</code>, <code>write</code> adds no newline by itself.</li><li><b>try-with-resources</b>: the resource declared in the parentheses is <b>closed automatically</b> when the block ends, even if an exception occurs. Closing also <b>flushes</b> (pushes buffered characters to the disk). Without closing, the file may end up empty or missing text.</li><li>The catch is needed because <code>FileWriter</code>'s constructor and <code>write</code> throw the checked <code>IOException</code> (disk full, no permission, bad path).</li></ol>
+<p><b>Result:</b> <code>a.txt</code> contains two lines, "Hello" and "Java".</p>
+<p>Before Java 7 you had to write <code>try { ... } finally { fw.close(); }</code> by hand, and <code>close()</code> itself throws IOException, which made the code long. Mention try-with-resources for extra marks; any class implementing <code>AutoCloseable</code> works.</p>
+
+<h3>4. Reading text: BufferedReader</h3>
+<pre><code>import java.io.*;
+public class ReadDemo {
+    public static void main(String[] args) {
+        try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {
+            String line;
+            int count = 0;
+            while ((line = br.readLine()) != null) {
+                count++;
+                System.out.println(count + ": " + line);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("No such file");
+        } catch (IOException e) {
+            System.out.println("Read error");
+        }
+    }
+}</code></pre>
+<ul><li><code>FileReader</code> opens the file and delivers characters. If the file does not exist it throws <code>FileNotFoundException</code> (a subclass of IOException), so that catch is placed <b>first</b> (specific before general).</li><li><b>Why buffer?</b> Reading a character at a time means one slow disk request per character. <code>BufferedReader</code> reads a big block (default 8192 characters) into memory once and serves your requests from memory. For large files this is many times faster. The same idea applies to <code>BufferedWriter</code>.</li><li><code>br.readLine()</code> returns the next line <b>without</b> its newline, or <code>null</code> when the file has ended.</li><li><code>while ((line = br.readLine()) != null)</code> does three things in one line: calls readLine, stores the result in <code>line</code> (the assignment in brackets), then compares the stored value with null. The loop ends at end of file.</li></ul>
+<p><b>Output</b> for the file from the previous program: <code>1: Hello</code> and <code>2: Java</code>.</p>
+<h4>Reading the keyboard with the same class</h4>
+<pre><code>BufferedReader kb = new BufferedReader(new InputStreamReader(System.in));
+System.out.print("Age: ");
+int age = Integer.parseInt(kb.readLine());</code></pre>
+<p><code>System.in</code> is a byte stream. <code>InputStreamReader</code> is the <b>bridge</b> that converts bytes into characters, and <code>BufferedReader</code> then provides <code>readLine()</code>. <code>readLine()</code> always returns a String, so numbers need <code>parseInt</code> / <code>parseDouble</code>.</p>
+<h4>PrintWriter: println for files</h4>
+<pre><code>try (PrintWriter pw = new PrintWriter(new FileWriter("marks.txt"))) {
+    pw.println("Name: Asha");
+    pw.printf("Marks: %d, Average: %.2f%n", 90, 87.456);
+    pw.print(true);
+}</code></pre>
+<p><code>PrintWriter</code> gives the familiar <code>print</code>, <code>println</code> and <code>printf</code> (the same methods as <code>System.out</code>) but sends output to a file. It formats any type (int, double, boolean, objects) into text. <code>%d</code> is an integer, <code>%.2f</code> a decimal with two places, <code>%n</code> a platform-independent newline. File content: <code>Name: Asha</code>, <code>Marks: 90, Average: 87.46</code>, <code>true</code>. A key difference: <code>PrintWriter</code> methods <b>never throw IOException</b>; they set an internal error flag you read with <code>checkError()</code>. Create it with <code>new PrintWriter(System.out, true)</code> to auto-flush on <code>println</code>.</p>
+
+<h3>5. Copying a file with byte streams</h3>
+<pre><code>import java.io.*;
+public class CopyFile {
+    public static void main(String[] args) {
+        try (FileInputStream in = new FileInputStream("pic.jpg");
+             FileOutputStream out = new FileOutputStream("copy.jpg")) {
+            int b;
+            while ((b = in.read()) != -1) {
+                out.write(b);
+            }
+            System.out.println("Copied");
+        } catch (IOException e) {
+            System.out.println("Failed: " + e.getMessage());
+        }
+    }
+}</code></pre>
+<ol><li>Two resources in one try-with-resources are separated by a semicolon and closed in <b>reverse order</b> (out first, then in).</li><li><code>in.read()</code> reads <b>one byte</b> (0 to 255) and returns it as an <code>int</code>. At end of file it returns <code>-1</code>.</li><li><b>Why int and not byte?</b> A byte is signed (-128 to 127), so a real data byte 255 would look like -1 and be mistaken for end of file. Returning an int keeps real bytes as 0 to 255 and leaves -1 unambiguous for EOF.</li><li><code>out.write(b)</code> writes the low 8 bits of that int to the new file.</li><li>If <code>pic.jpg</code> is missing, <code>FileInputStream</code> throws <code>FileNotFoundException</code> and nothing is created. <code>FileOutputStream</code> creates <code>copy.jpg</code> (or overwrites it).</li></ol>
+<p><b>Why not use <code>FileReader</code> for an image?</b> A reader decodes bytes as text using a character encoding; image bytes are not text, so they would be corrupted. Rule: <b>text = character streams, everything else = byte streams</b>.</p>
+<h4>Faster version with a byte array</h4>
+<pre><code>byte[] buf = new byte[4096];
+int n;
+while ((n = in.read(buf)) != -1) {
+    out.write(buf, 0, n);
+}</code></pre>
+<p><code>in.read(buf)</code> fills the array with up to 4096 bytes and returns <b>how many</b> were actually read (<code>n</code>), or -1 at the end. The last block is usually shorter than 4096, so you must write only <code>n</code> bytes: <code>out.write(buf, 0, n)</code> means "from index 0, write n bytes". Writing the whole array would append garbage from the previous block. This is the same buffering idea, done by hand, and is far quicker than byte-by-byte.</p>
+<h4>DataOutputStream and DataInputStream</h4>
+<pre><code>try (DataOutputStream dos = new DataOutputStream(new FileOutputStream("d.dat"))) {
+    dos.writeInt(7);  dos.writeDouble(2.5);  dos.writeUTF("hi");
+}
+try (DataInputStream dis = new DataInputStream(new FileInputStream("d.dat"))) {
+    int i = dis.readInt();  double d = dis.readDouble();  String s = dis.readUTF();
+}</code></pre>
+<p>These write primitive values in <b>binary</b> (an int always takes 4 bytes, a double 8). The file is not readable in Notepad. You must read in <b>exactly the same order and types</b> you wrote, because the file holds no labels. Reading <code>readDouble()</code> first would produce nonsense, and reading past the end throws <code>EOFException</code>.</p>
+
+<h3>6. RandomAccessFile: jumping to any position</h3>
+<p>Normal streams are <b>sequential</b>: to reach item 500 you must read items 1 to 499. <code>RandomAccessFile</code> keeps a <b>file pointer</b> (a byte position, starting at 0) that you can move with <code>seek()</code> and use for both reading and writing, like an array on disk.</p>
+<pre><code>import java.io.*;
+public class RandomDemo {
+    public static void main(String[] args) throws IOException {
+        try (RandomAccessFile raf = new RandomAccessFile("r.dat", "rw")) {
+            raf.writeInt(10);
+            raf.writeInt(20);
+            raf.writeInt(30);
+            System.out.println("Length: " + raf.length());
+            raf.seek(4);
+            System.out.println("2nd value: " + raf.readInt());
+            raf.seek(4);
+            raf.writeInt(99);
+            raf.seek(0);
+            while (raf.getFilePointer() &lt; raf.length())
+                System.out.println(raf.readInt());
+        }
+    }
+}</code></pre>
+<ul><li>Mode <code>"r"</code> is read only (file must exist). <code>"rw"</code> is read and write and creates the file if missing.</li><li>An <code>int</code> is <b>4 bytes</b>, so the three writes put values at byte positions 0-3, 4-7 and 8-11. The pointer moves forward automatically after each operation.</li></ul>
+<div class="tbl"><table><tr><th>Statement</th><th>Pointer before → after</th><th>Effect and output</th></tr>
+<tr><td><code>writeInt(10)</code></td><td>0 → 4</td><td>bytes 0-3 hold 10</td></tr><tr><td><code>writeInt(20)</code></td><td>4 → 8</td><td>bytes 4-7 hold 20</td></tr><tr><td><code>writeInt(30)</code></td><td>8 → 12</td><td>bytes 8-11 hold 30</td></tr><tr><td><code>length()</code></td><td>12</td><td>prints <code>Length: 12</code></td></tr><tr><td><code>seek(4)</code> then <code>readInt()</code></td><td>4 → 8</td><td>prints <code>2nd value: 20</code></td></tr><tr><td><code>seek(4)</code> then <code>writeInt(99)</code></td><td>4 → 8</td><td>overwrites 20 with 99 in place; the file stays 12 bytes</td></tr><tr><td><code>seek(0)</code>, loop to end</td><td>0 → 12</td><td>prints <code>10</code>, <code>99</code>, <code>30</code></td></tr></table></div>
+<p><b>Formula for fixed-size records:</b> the record with number <code>n</code> (starting at 0) begins at byte <code>n * recordSize</code>, so <code>raf.seek(n * 4)</code> jumps straight to it. That is the real use: update one record of a large file without rewriting it. The loop condition <code>getFilePointer() &lt; length()</code> replaces the -1 test because <code>readInt()</code> throws <code>EOFException</code> at the end instead of returning a marker. Other methods: <code>readLine()</code>, <code>writeUTF()</code>, <code>readDouble()</code>, <code>setLength()</code>, <code>skipBytes()</code>. Strings are awkward because their length varies; pad them to a fixed size to keep the record arithmetic simple.</p>
+
+<h3>7. Complete example: appending and counting</h3>
+<pre><code>try (FileWriter fw = new FileWriter("log.txt", true)) {
+    fw.write("Entry\n");
+}
+int lines = 0, words = 0;
+try (BufferedReader br = new BufferedReader(new FileReader("log.txt"))) {
+    String l;
+    while ((l = br.readLine()) != null) {
+        lines++;
+        if (!l.trim().isEmpty()) words += l.trim().split("\\s+").length;
+    }
+}
+System.out.println(lines + " lines, " + words + " words");</code></pre>
+<p>The first block appends one line each time the program runs. The second reads the whole file: <code>trim()</code> removes spaces at both ends; <code>split("\\s+")</code> cuts the line at every run of spaces (the regular expression <code>\s+</code> means "one or more whitespace"), and <code>.length</code> is the number of words. Blank lines are skipped, since splitting an empty string would wrongly give one "word".</p>
+
+<h3>8. Common mistakes</h3>
+<div class="tbl"><table><tr><th>Symptom</th><th>Cause and fix</th></tr>
+<tr><td>File is empty after running</td><td>Stream never closed, so buffered data was never flushed. Use try-with-resources or call <code>close()</code>.</td></tr>
+<tr><td>Old content disappeared</td><td><code>FileWriter</code> overwrites by default. Use <code>new FileWriter(name, true)</code> to append.</td></tr>
+<tr><td><code>FileNotFoundException</code></td><td>Wrong path or working directory; print <code>new File(name).getAbsolutePath()</code> to see where Java looks.</td></tr>
+<tr><td>Copied image is corrupted</td><td>Used <code>FileReader</code>/<code>FileWriter</code> (text) instead of byte streams.</td></tr>
+<tr><td>Copy has extra junk at the end</td><td>Wrote the full buffer instead of <code>write(buf, 0, n)</code>.</td></tr>
+<tr><td>Garbage or <code>EOFException</code> from DataInputStream</td><td>Read in a different order or type than written.</td></tr>
+<tr><td>Does not compile: unreported exception</td><td>Add <code>try/catch</code> or <code>throws IOException</code>.</td></tr></table></div>
+<div class="tip"><b>Answer template for "Explain Java I/O streams" (5 marks):</b> define a stream; draw the two hierarchies (InputStream/OutputStream and Reader/Writer); contrast byte vs character streams in a table; explain buffering and wrapping; give one short program (file copy or read lines) with an explanation of each statement.</div>
+</section>
+
+<section class="unit" style="--c:var(--u1)">
+<h2>Still to expand</h2>
+<p>Still to explain line by line: the other Swing programs (the form with radio buttons and checkboxes, calculator, JTable and drawing). Also not covered: collections, generics, serialization, applets, inner classes, and solved previous-year questions.</p>
+</section>
+</main></body></html>
