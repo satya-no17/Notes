@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHP and MySQL: Student Study Guide (Units I to IV)</title>
+<style>
+:root{--paper:#f4f6fa;--panel:#fff;--ink:#15233b;--muted:#54627a;--line:#d8dfea;--mark:#ffe14d;--link:#1a4bd0;--code:#0f1b2d;--codeink:#e4ebf7;--teach:#0d6e65;--teachb:#e2f3f0;--exam:#1a4bd0;--examb:#e7edfc;--old:#b3261e;--oldb:#fcebe9;--tip:#7a5200;--tipb:#fff3d1;--u1:#1a4bd0;--u2:#0d7a6d;--u3:#b06a00;--u4:#b8245f;--nav:#0f1b2d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0d1420;--panel:#141d2d;--ink:#e5ebf5;--muted:#9aa9c0;--line:#26324a;--link:#7fa6ff;--teach:#5fd4c4;--teachb:#10302c;--exam:#8fb0ff;--examb:#15254a;--old:#ff9088;--oldb:#3a1917;--tip:#ffd36b;--tipb:#33270b;--u1:#7fa6ff;--u2:#4fd1bf;--u3:#f0a92e;--u4:#ff7fae;--nav:#0a111c}}
+:root[data-theme="dark"]{--paper:#0d1420;--panel:#141d2d;--ink:#e5ebf5;--muted:#9aa9c0;--line:#26324a;--link:#7fa6ff;--teach:#5fd4c4;--teachb:#10302c;--exam:#8fb0ff;--examb:#15254a;--old:#ff9088;--oldb:#3a1917;--tip:#ffd36b;--tipb:#33270b;--u1:#7fa6ff;--u2:#4fd1bf;--u3:#f0a92e;--u4:#ff7fae;--nav:#0a111c}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Georgia,serif}a{color:var(--link)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nav);display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 14px;font:600 14px system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:10}
+nav a{color:#dbe4f3;text-decoration:none;padding:4px 10px;border-radius:6px;border-bottom:3px solid var(--c)}
+nav button{margin-left:auto;font:inherit;background:none;color:#dbe4f3;border:1px solid #33456a;border-radius:6px;padding:4px 10px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 70px}
+h1,h2,h3,h4{font-family:system-ui,sans-serif;line-height:1.2}
+.hero{padding:44px 0 10px}.hero h1{font-size:clamp(32px,5vw,52px);margin:0 0 12px}.lead{color:var(--muted);font-size:19px}
+.unit{margin-top:50px;border-top:8px solid var(--u)}.unit>h2{font-size:clamp(28px,4vw,40px);margin:18px 0 6px}.no{font:700 16px system-ui;color:var(--u)}.cov{color:var(--muted);margin:0}
+.topic{margin-top:32px}.topic>h3{font-size:24px;margin:0 0 10px;padding-left:12px;border-left:6px solid var(--u)}h4{font-size:18px;margin:20px 0 6px}
+p{margin:0 0 13px}ul,ol{padding-left:24px;margin:0 0 13px}li{margin-bottom:5px}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit;padding:0 2px}
+code{font:.86em ui-monospace,Consolas,monospace;background:rgba(120,140,180,.18);padding:1px 6px;border-radius:5px}
+.note{border-left:5px solid var(--nc);background:var(--nb);border-radius:0 8px 8px 0;padding:12px 16px 3px;margin:16px 0}.note b.nt{display:block;font:700 16px system-ui;color:var(--nc);margin-bottom:3px}
+.teach{--nc:var(--teach);--nb:var(--teachb)}.exam{--nc:var(--exam);--nb:var(--examb)}.old{--nc:var(--old);--nb:var(--oldb)}.tip{--nc:var(--tip);--nb:var(--tipb)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15.5px;line-height:1.5}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--examb);font-family:system-ui,sans-serif}td:first-child{font-weight:600}
+pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:10px;overflow-x:auto;font:14px/1.6 ui-monospace,Consolas,monospace;margin:14px 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0}summary{cursor:pointer;padding:11px 16px;font:700 16.5px/1.35 system-ui}details[open] summary{border-bottom:1px solid var(--line)}.ans{padding:12px 16px 1px}
+.check{list-style:none;padding:0}.check label{display:flex;gap:10px;padding:5px 4px;cursor:pointer}.check input{margin-top:7px;width:18px;height:18px;accent-color:var(--u);flex:none}.check input:checked+span{color:var(--muted);text-decoration:line-through}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+@media print{nav{display:none}.unit{break-before:page}}
+</style></head><body>
+<nav aria-label="Units"><a href="#unit1" style="--c:var(--u1)">I</a><a href="#unit2" style="--c:var(--u2)">II</a><a href="#unit3" style="--c:var(--u3)">III</a><a href="#unit4" style="--c:var(--u4)">IV</a><button id="tb" type="button">Dark / light</button></nav>
+<div class="wrap">
+<header class="hero"><h1>PHP and MySQL, explained simply</h1>
+<p class="lead">Every unit of the syllabus in plain words: what it is, a small example, and what to write in the exam. Tap a question to reveal the answer. Ticks are saved in this browser.</p>
+<div class="note teach"><b class="nt">Think of it like this</b><p>HTML is the shop window the visitor sees. <mark>PHP is the shopkeeper behind the counter</mark>: it runs on the server, fetches things from the store room (MySQL), and hands the finished page to the browser. The visitor never sees the PHP code, only its output.</p></div>
+<div class="note exam"><b class="nt">Exam answer</b><p>A short definition you can write as it is.</p></div>
+<div class="note old"><b class="nt">Outdated</b><p>In older books, but replaced today.</p></div>
+<div class="note tip"><b class="nt">Remember</b><p>Common mistakes and traps.</p></div></header>
+
+<!-- UNIT I -->
+<section class="unit" id="unit1" style="--u:var(--u1)"><div class="no">Unit I</div><h2>Introduction to PHP</h2>
+<p class="cov">Introduction, history and features, installation and configuration, embedding PHP, PHP with HTML and white space, comments, sending data to the browser, data types, keywords, variables, constants, expressions, operators.</p>
+<div class="topic"><h3>Introduction, history and features</h3>
+<p><mark>PHP</mark> (now meaning <b>PHP: Hypertext Preprocessor</b>) is a free, open-source <b>server-side scripting language</b> made for web development. Server-side means the code runs on the web server, not in the browser. The browser asks for <code>page.php</code>, the server runs the PHP, and only the resulting HTML is sent back. This is different from JavaScript, which runs in the browser.</p>
+<div class="tw"><table><tr><th>Year</th><th>Event</th></tr><tr><td>1994</td><td>Rasmus Lerdorf writes small CGI tools to track visits to his online resume, called Personal Home Page Tools</td></tr><tr><td>1995 to 1997</td><td>PHP/FI released, with forms and database support</td></tr><tr><td>1998</td><td>PHP 3 (Zeev Suraski and Andi Gutmans rewrite the engine); name becomes PHP: Hypertext Preprocessor</td></tr><tr><td>2000</td><td>PHP 4 with the Zend Engine</td></tr><tr><td>2004</td><td>PHP 5: proper object-oriented programming, MySQLi, PDO</td></tr><tr><td>2015</td><td>PHP 7: about twice as fast, old mysql functions removed</td></tr><tr><td>2020 onwards</td><td>PHP 8: JIT compiler, union types, match expression, named arguments</td></tr></table></div>
+<p><b>Features:</b> free and open source; easy to learn, with syntax like C; runs on Windows, Linux and macOS; works with Apache, Nginx and IIS; supports many databases (MySQL, PostgreSQL, Oracle, SQLite); loosely typed; built-in functions for strings, arrays, files, e-mail and sessions; supports object-oriented programming; large community; used by WordPress, Facebook (early), Wikipedia.</p></div>
+<div class="topic"><h3>Installation and configuration</h3>
+<p>PHP needs a web server to run. The easiest way for students is a ready bundle: <b>XAMPP</b> (Apache, MariaDB/MySQL, PHP, Perl; works on Windows, Linux, macOS) or <b>WAMP</b> (Windows) or <b>MAMP</b> (macOS). The full stack is called <b>LAMP</b> when it is Linux, Apache, MySQL, PHP.</p>
+<ol><li>Download and install XAMPP. Open the XAMPP Control Panel and click <b>Start</b> next to Apache and MySQL.</li><li>Put your files in the folder <code>htdocs</code> (for example <code>C:\xampp\htdocs\myapp\index.php</code>).</li><li>Open the browser at <code>http://localhost/myapp/index.php</code>.</li><li>To check the installation, create a file with <code>&lt;?php phpinfo(); ?&gt;</code>; it shows the version and settings.</li></ol>
+<p><b>Configuration</b> is done in the file <code>php.ini</code>. Common settings: <code>display_errors</code> (show errors while developing, turn off on a live site), <code>error_reporting</code>, <code>memory_limit</code>, <code>upload_max_filesize</code>, <code>max_execution_time</code> and <code>date.timezone</code>. Restart Apache after changing it. You can also run a file from the command line with <code>php file.php</code>, or use the built-in server <code>php -S localhost:8000</code>.</p>
+<div class="note tip"><b class="nt">Remember</b><p>Double-clicking a .php file does not run it. It must be opened through the server (http://localhost/...), otherwise the browser just shows the code.</p></div></div>
+<div class="topic"><h3>Embedding PHP, HTML and white space, comments, output</h3>
+<p>PHP code is placed inside <b>tags</b> within an HTML page. The page must be saved with the <code>.php</code> extension. Everything outside the tags goes to the browser as it is.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body&gt;
+  &lt;h1&gt;My first PHP page&lt;/h1&gt;
+  &lt;?php
+    // this is PHP
+    echo "Hello, world!";
+  ?&gt;
+  &lt;p&gt;Today is &lt;?= date("d M Y") ?&gt;&lt;/p&gt;   &lt;!-- short echo tag --&gt;
+&lt;/body&gt;&lt;/html&gt;</pre>
+<p>The standard tags are <code>&lt;?php ... ?&gt;</code> and the short echo tag <code>&lt;?= ... ?&gt;</code>. The closing tag is optional at the end of a pure PHP file, and it is better to leave it out so no stray space is sent. Every statement ends with a semicolon.</p>
+<p><b>White space</b> (spaces, tabs, blank lines) in PHP code is ignored, so you can lay out code neatly. But in the HTML output, the browser also collapses extra spaces into one, so to see a new line in the browser you need <code>&lt;br&gt;</code> or <code>&lt;p&gt;</code>, while <code>\n</code> only makes a new line in the page source. Also, any space or blank line before <code>&lt;?php</code> is sent to the browser and can break functions like <code>header()</code>.</p>
+<p><b>Comments</b> are notes ignored by PHP:</p>
+<pre>// single line comment
+# also single line (shell style)
+/* multi-line
+   comment */</pre>
+<p><b>Sending data to the browser:</b> <code>echo</code> and <code>print</code> output text. <code>echo</code> can take several values and is slightly faster; <code>print</code> takes one value and returns 1. <code>print_r()</code> and <code>var_dump()</code> show the content of variables and arrays for debugging. <code>printf()</code> prints formatted text.</p>
+<pre>echo "Hello", " ", "PHP";          // several items
+$name = "Asha";
+echo "Hi $name";                  // double quotes: variables are replaced
+echo 'Hi $name';                  // single quotes: printed as it is
+printf("Price: %.2f", 99.5);      // Price: 99.50
+var_dump(10, "a", true);          // int(10) string(1) "a" bool(true)</pre></div>
+<div class="topic"><h3>Variables, data types, keywords and constants</h3>
+<p>A <b>variable</b> is a named box that holds a value. In PHP it starts with <code>$</code>, followed by a letter or underscore, then letters, digits or underscores. Variable names are <b>case-sensitive</b> (<code>$a</code> and <code>$A</code> differ), but function names and keywords are not. You do not declare the type; PHP decides from the value (<b>loose typing</b>).</p>
+<div class="tw"><table><tr><th>Type</th><th>Example</th></tr><tr><td>Integer</td><td><code>$a = 25;</code></td></tr><tr><td>Float (double)</td><td><code>$p = 3.14;</code></td></tr><tr><td>String</td><td><code>$s = "web";</code></td></tr><tr><td>Boolean</td><td><code>$ok = true;</code></td></tr><tr><td>Array</td><td><code>$arr = [1, 2, 3];</code></td></tr><tr><td>Object</td><td><code>$o = new Student();</code></td></tr><tr><td>NULL</td><td><code>$x = null;</code> (no value)</td></tr><tr><td>Resource</td><td>File or database handle</td></tr></table></div>
+<p>Use <code>gettype($x)</code> to see the type. <b>Keywords</b> (reserved words) have a fixed meaning and cannot be used as names of constants, classes or functions: <code>if, else, elseif, switch, case, while, do, for, foreach, break, continue, function, return, class, new, extends, public, private, protected, static, echo, print, include, require, global, const, try, catch, true, false, null</code> and others.</p>
+<p>A <b>constant</b> is a value that cannot change after it is set. Constant names have no <code>$</code> and by habit are in capitals.</p>
+<pre>define("SITE", "My College");     // old way
+const PI = 3.14159;                // modern way
+echo SITE, " ", PI;
+echo __LINE__, __FILE__;           // magic constants
+// $x = 5 can change later; PI cannot</pre>
+<p><b>Variable scope:</b> a variable made inside a function is <b>local</b> and not seen outside; a variable made outside is <b>global</b> and must be brought into a function with the <code>global</code> keyword or <code>$GLOBALS</code>. A <code>static</code> variable inside a function keeps its value between calls.</p></div>
+<div class="topic"><h3>Expressions and operators</h3>
+<p>An <b>expression</b> is anything that has a value: a number, a variable, or a combination such as <code>$a + 5 * 2</code>. An <b>operator</b> acts on values (operands). Precedence decides the order (multiplication before addition, brackets first).</p>
+<div class="tw"><table><tr><th>Kind</th><th>Operators</th></tr><tr><td>Arithmetic</td><td><code>+ - * / % **</code> (power). <code>7 % 3</code> is 1; <code>7 / 2</code> is 3.5</td></tr><tr><td>Assignment</td><td><code>= += -= *= /= %= .=</code></td></tr><tr><td>Comparison</td><td><code>== === != !== &lt; &gt; &lt;= &gt;= &lt;=&gt;</code>. <code>5 == "5"</code> true, <code>5 === "5"</code> false</td></tr><tr><td>Logical</td><td><code>&amp;&amp; (and), || (or), ! (not), xor</code></td></tr><tr><td>Increment, decrement</td><td><code>++$x</code> (add then use), <code>$x++</code> (use then add), <code>--</code></td></tr><tr><td>String</td><td><code>.</code> joins strings: <code>"Hi " . $name</code>; <code>.=</code> appends</td></tr><tr><td>Null coalescing</td><td><code>$n = $_GET["n"] ?? "guest";</code></td></tr><tr><td>Ternary</td><td><code>$r = ($m &gt;= 40) ? "Pass" : "Fail";</code></td></tr></table></div>
+<div class="note tip"><b class="nt">Remember</b><p>In PHP the dot <code>.</code> joins strings and <code>+</code> only adds numbers. Always use <code>===</code> when type matters.</p></div></div>
+<div class="topic"><h3>Teaching notes for Unit I: explained in simple words</h3>
+<h4>1. What is PHP and how does it work?</h4>
+<p>A plain HTML page is like a printed poster: it looks the same for everybody and never changes unless someone edits the file. A real website must change: show your name after login, show today marks from a database, accept a form and send an e-mail. For this we need a program running on the <b>server</b> that prepares the page <b>at the moment someone asks for it</b>. <b>PHP</b> is a popular language for exactly this job. The name originally meant Personal Home Page, and today it is a <b>recursive acronym</b>: <b>PHP: Hypertext Preprocessor</b> (the name contains itself). It is <b>open source</b> (free to use and change), a <b>scripting language</b> (the code is read and run directly, not compiled into a separate program by the user), and <b>server-side</b>.</p>
+<p>Here is the journey of one request, which is worth drawing on the board. (1) The user types <code>http://site.com/index.php</code> in the browser. (2) The browser sends an HTTP request to the web server (Apache). (3) Apache sees the .php extension and hands the file to the <b>PHP engine</b>. (4) PHP runs the code, may talk to a database, and produces plain HTML. (5) Apache sends that HTML back as the response. (6) The browser shows it. The user never sees the PHP code, only its output; if you press View Source you will see only HTML. This is why passwords inside PHP files are not visible to visitors. <b>Difference from JavaScript:</b> JavaScript normally runs in the visitor browser, PHP runs on the server, and the two are often used together.</p>
+<h4>2. History of PHP: a short story</h4>
+<p>In <b>1994</b> a Danish-Canadian programmer, <b>Rasmus Lerdorf</b>, wanted to know who was reading his online resume. He wrote small programs in C to count visits and called them <i>Personal Home Page Tools</i>. Friends asked for them, so he added form handling and database support and released <b>PHP/FI</b> (Forms Interpreter) in 1995. In <b>1997 to 1998</b> two students in Israel, <b>Zeev Suraski and Andi Gutmans</b>, rewrote the engine and it became <b>PHP 3</b>, the version that made PHP famous; the name changed to the recursive PHP: Hypertext Preprocessor. <b>PHP 4</b> (2000) introduced the <b>Zend Engine</b> (named after Zeev and Andi) which made it faster. <b>PHP 5</b> (2004) brought real object-oriented programming, PDO and MySQLi. <b>PHP 6</b> was abandoned. <b>PHP 7</b> (2015) was about twice as fast and removed old features such as <code>mysql_*</code>. <b>PHP 8</b> (2020) added the JIT compiler, named arguments, union types and the <code>match</code> expression, and PHP 8.x versions are released every year. Today about three-quarters of websites with a known server language use PHP, including WordPress, Wikipedia and many online shops.</p>
+<h4>3. Features of PHP</h4>
+<p>Why do so many people choose PHP? It is <b>free and open source</b>, so there is no licence fee. It is <b>simple to learn</b> because its syntax is close to C and it is forgiving: you do not declare variable types. It is <b>platform independent</b>: the same code runs on Windows, Linux and macOS, and on Apache, Nginx or IIS. It is <b>fast</b>, especially since PHP 7, and it is <b>embedded in HTML</b>, so a designer can add small pieces of logic into an existing page. It has <b>rich built-in functions</b> for strings, arrays, files, dates, images, e-mail, sessions and cookies. It connects to <b>many databases</b>: MySQL, PostgreSQL, Oracle, SQLite, MongoDB. It supports <b>object-oriented programming</b> as well as normal procedural style. It has strong <b>community support</b>, thousands of frameworks (Laravel, CodeIgniter, Symfony) and cheap hosting everywhere. On the weak side: the older function names are inconsistent, beginners can write messy or insecure code (SQL injection, XSS) if they do not follow good practice, and it is not designed for desktop or very high-speed system programs.</p>
+<h4>4. Installation and configuration of PHP</h4>
+<p>To run PHP on your own computer you need three things working together: a <b>web server</b> (Apache), the <b>PHP engine</b>, and a <b>database</b> (MySQL). Installing them one by one is difficult for a beginner, so we use a <b>bundle</b>. <b>XAMPP</b> is the most common: X (cross-platform), Apache, MariaDB (MySQL), PHP, Perl. Others are WAMP (Windows only), MAMP (macOS) and LAMP (the same stack on Linux, usually installed with package commands).</p>
+<ol><li><b>Download</b> XAMPP from the Apache Friends website and run the installer; keep Apache, MySQL, PHP and phpMyAdmin ticked.</li><li><b>Open the XAMPP Control Panel</b> and press <b>Start</b> for Apache and MySQL. The names turn green when they are running.</li><li><b>Test</b>: type <code>http://localhost</code> in the browser. The XAMPP welcome page means the server works.</li><li><b>Create your folder</b> inside <code>htdocs</code> (the web root), for example <code>C:\xampp\htdocs\demo</code>, and save a file <code>hello.php</code> in it with a text editor such as VS Code or Notepad++ (not Word).</li><li><b>Run</b> it at <code>http://localhost/demo/hello.php</code>.</li></ol>
+<p><b>Common problems:</b> Apache does not start because another program (Skype, IIS, another web server) is using <b>port 80</b>; stop that program or change Apache port to 8080 in <code>httpd.conf</code>, then visit <code>localhost:8080</code>. If the browser shows the raw code, the file was opened directly from the disk or has the wrong extension. A blank page usually means an error is hidden; turn on error display.</p>
+<p><b>Configuration</b> is done in a text file called <code>php.ini</code> (in XAMPP at <code>C:\xampp\php\php.ini</code>). Each line is a setting; a semicolon at the start means a comment. Important settings: <code>display_errors = On</code> (show errors while learning, <b>Off</b> on a live site), <code>error_reporting = E_ALL</code>, <code>memory_limit</code> (memory per script), <code>max_execution_time</code> (seconds before a script is stopped), <code>upload_max_filesize</code> and <code>post_max_size</code> (file upload limits), <code>date.timezone = Asia/Kolkata</code>, and <code>extension=</code> lines that switch on features such as mysqli, gd or curl. <b>After every change, restart Apache.</b> The function <code>phpinfo()</code> shows the PHP version, the loaded php.ini path and every setting. Apache itself is configured in <code>httpd.conf</code>, and MySQL in <code>my.ini</code>. You can also check the version from the command line with <code>php -v</code> and run a script with <code>php hello.php</code>.</p>
+<h4>5. Embedding PHP code in your web pages</h4>
+<p>The server decides whether to run a file through PHP by its extension, so a page with PHP must be saved as <code>.php</code>. Inside the file, the PHP engine looks for special <b>tags</b>. Everything <b>outside</b> the tags is plain text/HTML and is copied to the output as it is; everything <b>inside</b> is code that is executed. The usual way is <code>&lt;?php ... ?&gt;</code>. A shortcut for printing a value is <code>&lt;?= $x ?&gt;</code>, which means <code>&lt;?php echo $x; ?&gt;</code>. The old short tag <code>&lt;? ... ?&gt;</code> and the ASP style <code>&lt;% %&gt;</code> are disabled or removed, so avoid them. You can open and close PHP many times in one page, which is handy for loops that produce HTML. Each statement must end with a <b>semicolon</b>, except the last one before <code>?&gt;</code>. In a file that contains only PHP, leave out the closing tag, so that an accidental space after it does not get sent to the browser.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Demo&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome&lt;/h1&gt;
+  &lt;?php
+    $hour = date("H");                    // 0 to 23
+    if ($hour &lt; 12) { $msg = "Good morning"; } else { $msg = "Good afternoon"; }
+  ?&gt;
+  &lt;p&gt;&lt;?= $msg ?&gt;, today is &lt;?= date("l") ?&gt;.&lt;/p&gt;
+
+  &lt;ul&gt;
+  &lt;?php for ($i = 1; $i &lt;= 3; $i++) { ?&gt;
+    &lt;li&gt;Item number &lt;?= $i ?&gt;&lt;/li&gt;     &lt;!-- HTML repeated by the loop --&gt;
+  &lt;?php } ?&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h4>6. Understanding PHP, HTML and white space</h4>
+<p>Two things are often confused: the <b>PHP source</b> and the <b>HTML output</b>. PHP is the instruction set that runs on the server; HTML is the result that the browser reads. So you must think at two levels. First, <b>white space inside PHP code</b> (spaces, tabs, blank lines, indentation) is ignored by PHP, so you may arrange code for easy reading; <code>echo   "Hi"  ;</code> works the same as <code>echo "Hi";</code>. Second, <b>white space in the HTML output</b> is also ignored by the browser: many spaces or new lines collapse into one space. So <code>echo "Line1\nLine2";</code> produces a new line only in the <i>source</i>, not in the browser window. To break a line visibly, send <code>&lt;br&gt;</code> or use <code>&lt;p&gt;</code>, or use <code>nl2br()</code>, or wrap the text in <code>&lt;pre&gt;</code>, or use the CSS rule white-space: pre. A non-breaking space is written <code>&amp;nbsp;</code>. A third point: <b>white space outside PHP tags is output</b>. A blank line before <code>&lt;?php</code> is sent to the browser, and this breaks functions that must run before any output, such as <code>header()</code> and <code>session_start()</code>, giving the error "headers already sent". Finally, PHP is <b>case-sensitive for variables</b> (<code>$Name</code> differs from <code>$name</code>) but <b>not for keywords and function names</b> (<code>ECHO</code>, <code>Echo</code> and <code>echo</code> are the same).</p>
+<h4>7. Writing comments in PHP</h4>
+<p>A <b>comment</b> is text meant for humans that PHP completely ignores. Good comments explain <i>why</i> the code does something, mark parts of a long file, and temporarily switch off a line while testing. PHP gives three styles. <code>//</code> and <code>#</code> start a <b>single-line comment</b> that ends at the end of the line (or at <code>?&gt;</code>). <code>/* ... */</code> is a <b>multi-line comment</b> and cannot be nested. A special form <code>/** ... */</code> is a <b>DocBlock</b>, used to describe functions and classes and read by documentation tools. HTML comments <code>&lt;!-- --&gt;</code> are different: they are sent to the browser and visible in View Source, so never put secrets in them.</p>
+<pre>&lt;?php
+// calculate the total price
+$total = $price * $qty;      # this also works
+/* The next block is switched off while testing
+   $total = $total - $discount;
+*/
+/**
+ * Returns the area of a circle.
+ * @param float $r radius
+ */
+function area($r) { return 3.14 * $r * $r; }</pre>
+<h4>8. Sending data to the web browser</h4>
+<p>The simplest way to show something is the <b>language construct</b> <code>echo</code>. It is not a real function, so brackets are optional; it can print several comma-separated values and is marginally faster. <code>print</code> is similar but takes only one value and always returns 1, so it can be used inside an expression. <code>printf()</code> and <code>sprintf()</code> print or return text built from a <b>format</b> with placeholders such as <code>%s</code> (string), <code>%d</code> (integer), <code>%.2f</code> (decimal with two digits). For checking what a variable holds, <code>print_r()</code> prints arrays and objects in a readable form, and <code>var_dump()</code> prints the type and value (best for debugging). Quotes matter: inside <b>double quotes</b> PHP replaces variables with their values and understands escape codes such as <code>\n</code>, <code>\t</code> and <code>\"</code>; inside <b>single quotes</b> everything is printed exactly as written. To print a long block of HTML use a <b>heredoc</b> <code>&lt;&lt;&lt;EOT</code> (behaves like double quotes) or a <b>nowdoc</b> (like single quotes).</p>
+<pre>$name = "Asha"; $price = 99.5;
+echo "Hello $name&lt;br&gt;";                 // Hello Asha
+echo 'Hello $name&lt;br&gt;';                 // Hello $name  (no replacement)
+echo "Total: " . $price * 2 . "&lt;br&gt;";    // joining with the dot
+echo "Name: ", $name, "&lt;br&gt;";            // several arguments
+print "Printed with print&lt;br&gt;";
+printf("%s paid Rs %.2f&lt;br&gt;", $name, $price);   // Asha paid Rs 99.50
+echo "Quote: \"PHP\" and tab:\tend&lt;br&gt;";
+
+echo &lt;&lt;&lt;EOT
+&lt;div class="card"&gt;
+  &lt;h2&gt;$name&lt;/h2&gt;
+&lt;/div&gt;
+EOT;
+
+$list = ["a", "b"];
+echo "&lt;pre&gt;"; print_r($list); echo "&lt;/pre&gt;";
+var_dump($price);                         // float(99.5)</pre>
+<h4>9. Data types in PHP</h4>
+<p>Every value has a <b>data type</b>, which decides what it can hold and what you can do with it. PHP is <b>loosely (dynamically) typed</b>: you do not write the type when you create a variable, and the same variable can hold a number now and text later. PHP has eight primitive types in three groups. <b>Scalar types</b> (one value): <b>integer</b> (whole numbers like 25 or -7, also written in hex <code>0x1A</code> or binary <code>0b101</code>), <b>float</b> or double (decimal numbers like 3.14 or 2.5e3), <b>string</b> (text in quotes) and <b>boolean</b> (<code>true</code> or <code>false</code>, used in conditions). <b>Compound types:</b> <b>array</b> (many values in one variable) and <b>object</b> (an instance of a class with properties and methods). <b>Special types:</b> <b>NULL</b> (a variable with no value, either never assigned, set to <code>null</code> or removed with <code>unset()</code>) and <b>resource</b> (a reference to something outside PHP such as an open file or database connection). The function <code>gettype($x)</code> returns the type name, <code>var_dump($x)</code> shows type and value, and <code>is_int()</code>, <code>is_string()</code>, <code>is_array()</code>, <code>is_null()</code>, <code>is_numeric()</code> test for a type. PHP 7 and 8 also let you declare types for function parameters and return values, such as <code>function f(int $a): string</code>, and <code>declare(strict_types=1);</code> makes them strict.</p>
+<pre>$a = 25;            var_dump($a);   // int(25)
+$b = 3.14;          var_dump($b);   // float(3.14)
+$c = "PHP";         var_dump($c);   // string(3) "PHP"
+$d = true;          var_dump($d);   // bool(true)
+$e = [1, 2, 3];     var_dump($e);   // array(3) {...}
+$f = null;          var_dump($f);   // NULL
+$g = "10" + 5;      var_dump($g);   // int(15)  type changed automatically
+echo gettype(7.0);  // double
+var_dump(0.1 + 0.2 == 0.3);   // false  (floating point rounding)</pre>
+<h4>10. Keywords in PHP</h4>
+<p><b>Keywords</b> (reserved words) are words that already have a special meaning in the language. They form the grammar of PHP, so you cannot use them as names of your classes, functions or constants (a variable such as <code>$class</code> is allowed because it has the dollar sign). Keywords are not case-sensitive. They can be grouped by purpose for easy memory. <b>Decision:</b> <code>if, else, elseif, switch, case, default, match</code>. <b>Loops:</b> <code>while, do, for, foreach, as, break, continue</code>. <b>Functions and scope:</b> <code>function, return, global, static, use, fn</code>. <b>Classes and objects:</b> <code>class, new, extends, implements, interface, abstract, final, public, private, protected, trait, instanceof, parent, self, clone</code>. <b>Errors:</b> <code>try, catch, finally, throw</code>. <b>Files and output:</b> <code>include, include_once, require, require_once, echo, print</code>. <b>Others:</b> <code>const, define (a function), namespace, array, list, isset, unset, empty, die, exit, true, false, null, and, or, xor</code>.</p>
+<h4>11. Using variables</h4>
+<p>A <b>variable</b> is a named place in memory that holds a value which may change while the program runs; think of a labelled box. In PHP it always starts with a <b>dollar sign</b>. <b>Naming rules:</b> after <code>$</code> must come a letter or underscore, then letters, digits or underscores; no spaces or symbols like - or @; names are case-sensitive; it is good style to use meaningful names like <code>$studentName</code> or <code>$student_name</code>. A variable is <b>created by assigning</b> a value with <code>=</code>; there is no separate declaration. <b>Assignment by value</b> copies the value (<code>$b = $a;</code>), while <b>assignment by reference</b> (<code>$b = &amp;$a;</code>) makes both names point to the same box. <b>Variable variables</b> are an advanced trick: <code>$$name</code> uses the value of <code>$name</code> as the variable name. Use <code>isset($x)</code> to test that a variable exists and is not null, <code>empty($x)</code> to test for empty values and <code>unset($x)</code> to delete it. <b>Scope</b> says where a variable can be used. A <b>local</b> variable made inside a function exists only there. A <b>global</b> variable made outside is not visible inside functions unless you write <code>global $x;</code> or use <code>$GLOBALS["x"]</code>. A <b>static</b> variable inside a function keeps its value between calls. <b>Superglobals</b> such as <code>$_GET</code>, <code>$_POST</code>, <code>$_SERVER</code>, <code>$_SESSION</code> and <code>$_COOKIE</code> are available everywhere.</p>
+<pre>$name = "Asha"; $age = 20;
+$b = $name;                  // copy
+$c = &amp;$name; $c = "Ravi";    // reference: $name is now Ravi too
+$field = "city"; $$field = "Kanpur";   // creates $city
+echo $city;                  // Kanpur
+
+$x = 10;                     // global
+function show() { global $x; echo $x; }   // without global, $x would be empty
+function counter() { static $n = 0; $n++; echo $n; }
+counter(); counter(); counter();           // 123</pre>
+<h4>12. Constants in PHP</h4>
+<p>A <b>constant</b> is like a variable whose value is fixed once and can never be changed or deleted while the script runs, such as the value of pi, a site name, or the database host. It is created with <code>define("NAME", value)</code> or the keyword <code>const NAME = value;</code>. Differences from variables: no dollar sign, by custom written in CAPITALS, and a constant is <b>global automatically</b>, available inside functions without any extra word. <code>const</code> works at the top of a file and inside classes and is decided when the file is compiled; <code>define()</code> runs at run time, so it can be used inside an if statement or with a computed name. Use <code>defined("NAME")</code> to test if a constant exists. PHP also has <b>predefined constants</b> such as <code>PHP_VERSION</code>, <code>PHP_OS</code>, <code>PHP_INT_MAX</code>, <code>M_PI</code>, <code>E_ALL</code>, and <b>magic constants</b> whose value depends on where they are used: <code>__LINE__</code> (current line number), <code>__FILE__</code> (full path of the file), <code>__DIR__</code>, <code>__FUNCTION__</code>, <code>__CLASS__</code>, <code>__METHOD__</code>.</p>
+<pre>define("SITE", "Govt College");
+const TAX = 0.18;
+echo SITE, " ", TAX;            // no $ sign
+define("MODE", "test");
+if (defined("MODE")) echo MODE;
+echo PHP_VERSION, " ", __LINE__;
+// TAX = 0.2;   // Error: a constant cannot be changed</pre>
+<h4>13. Expressions in PHP</h4>
+<p>An <b>expression</b> is anything that can be evaluated to give a value. The simplest expressions are <b>literals</b> (<code>5</code>, <code>"hi"</code>) and <b>variables</b>; bigger ones are made by joining them with operators and function calls: <code>$a + $b * 2</code>, <code>strlen($s) &gt; 5</code>, <code>$x = 10</code>. Even the assignment <code>$x = 10</code> is an expression whose value is 10, which is why <code>$a = $b = 0;</code> works. A <b>statement</b> is a complete instruction that ends with a semicolon, and often it is just an expression followed by a semicolon. Expressions can be <b>arithmetic</b> (give a number), <b>string</b>, <b>logical or boolean</b> (give true or false) or <b>assignment</b>. The order in which parts are evaluated is decided by <b>operator precedence</b> (which operator goes first) and <b>associativity</b> (left to right or right to left when equal). Brackets always override precedence, so use them to make the meaning clear.</p>
+<h4>14. Operators in PHP</h4>
+<p>An <b>operator</b> is a symbol that tells PHP to perform an action on values called <b>operands</b>. By number of operands they are <b>unary</b> (one, like <code>!$x</code> or <code>$i++</code>), <b>binary</b> (two, like <code>$a + $b</code>) and <b>ternary</b> (three, like <code>? :</code>). By job they are grouped as follows.</p>
+<div class="tw"><table><tr><th>Group</th><th>Operators and meaning</th><th>Example and result</th></tr><tr><td>Arithmetic</td><td><code>+</code> add, <code>-</code> subtract, <code>*</code> multiply, <code>/</code> divide, <code>%</code> remainder, <code>**</code> power</td><td><code>10 % 3</code> is 1; <code>2 ** 3</code> is 8; <code>7 / 2</code> is 3.5; <code>intdiv(7,2)</code> is 3</td></tr><tr><td>Assignment</td><td><code>=</code> and shortcuts <code>+= -= *= /= %= .= **= ??=</code></td><td><code>$x = 5; $x += 3;</code> gives 8</td></tr><tr><td>Comparison</td><td><code>==</code> equal value, <code>===</code> identical (value and type), <code>!=</code> or <code>&lt;&gt;</code>, <code>!==</code>, <code>&lt; &gt; &lt;= &gt;=</code>, <code>&lt;=&gt;</code> spaceship (-1, 0 or 1)</td><td><code>5 == "5"</code> true; <code>5 === "5"</code> false; <code>3 &lt;=&gt; 7</code> is -1</td></tr><tr><td>Logical</td><td><code>&amp;&amp;</code> and, <code>||</code> or, <code>!</code> not, <code>xor</code>; low-precedence words <code>and</code>, <code>or</code></td><td><code>(5 &gt; 3) &amp;&amp; (2 &gt; 4)</code> is false</td></tr><tr><td>Increment / decrement</td><td><code>++$x</code> pre (change then use), <code>$x++</code> post (use then change), <code>--</code></td><td><code>$x=5; $y=$x++;</code> gives y=5, x=6</td></tr><tr><td>String</td><td><code>.</code> concatenation, <code>.=</code> append</td><td><code>"PHP" . " 8"</code> gives "PHP 8"</td></tr><tr><td>Array</td><td><code>+</code> union, <code>==</code>, <code>===</code>, <code>!=</code></td><td><code>[1,2] + [3,4,5]</code> gives [1,2,5]</td></tr><tr><td>Conditional</td><td><code>? :</code> ternary, <code>?:</code> short ternary, <code>??</code> null coalescing</td><td><code>$a ?? "none"</code></td></tr><tr><td>Others</td><td><code>@</code> hide errors, <code>instanceof</code>, <code>`cmd`</code> execution, <code>&amp;</code> reference, <code>-&gt;</code> object access, <code>::</code> static access</td><td><code>$o instanceof Car</code></td></tr><tr><td>Bitwise</td><td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td><td><code>6 &amp; 3</code> is 2; <code>1 &lt;&lt; 3</code> is 8</td></tr></table></div>
+<p><b>Precedence</b> from highest to lowest in simple terms: brackets, then <code>++ --</code>, then <code>**</code>, then <code>! (unary)</code>, then <code>* / %</code>, then <code>+ -</code> and <code>.</code>, then comparison, then <code>&amp;&amp;</code>, then <code>||</code>, then <code>?? </code>, then <code>? :</code>, then assignment, then <code>and, xor, or</code>. Example: <code>2 + 3 * 4</code> is 14, not 20, while <code>(2 + 3) * 4</code> is 20.</p>
+<pre>$a = 10; $b = 3;
+echo $a + $b, " ", $a - $b, " ", $a * $b, " ", $a / $b, " ", $a % $b, " ", $a ** $b;
+// 13 7 30 3.3333333333333 1 1000
+
+$x = 5;
+$y = $x++ + ++$x;      // 5 + 7 = 12, x is 7
+var_dump("abc" == 0);   // false in PHP 8
+var_dump(null ?? "default");          // "default"
+$s = "Hello"; $s .= " World";         // Hello World
+echo ($a &gt; $b) ? "a is bigger" : "b is bigger";
+
+// a complete first program: simple interest
+$p = 5000; $r = 8; $t = 2;
+$si = ($p * $r * $t) / 100;
+echo "Simple interest = Rs " . number_format($si, 2);   // Rs 800.00</pre>
+<div class="note tip"><b class="nt">Common mistakes to warn students about</b><p>(1) Forgetting the <code>$</code> or the semicolon. (2) Using <code>=</code> (assign) instead of <code>==</code> (compare) in an if. (3) Using <code>+</code> to join strings instead of the dot. (4) Opening the .php file straight from the folder instead of through localhost. (5) Saving the file as .html or .txt. (6) Writing the file in Word or leaving a blank line before <code>&lt;?php</code>.</p></div>
+<div class="note exam"><b class="nt">How to answer in the exam</b><p>Start with a definition, give a small example with its output, and then a table when there are several kinds (data types, operators). For "installation" write the numbered steps with XAMPP and the htdocs folder. For "embedding" always show a full page with HTML and PHP mixed.</p></div></div>
+<div class="topic"><h3>Likely questions and checklist</h3>
+<details><summary>What is PHP? Write its features.</summary><div class="ans"><p>An open-source server-side scripting language for dynamic web pages. Features: free, cross-platform, simple syntax, database support, loosely typed, object-oriented, large library, fast.</p></div></details>
+<details><summary>Explain how PHP code is embedded in HTML.</summary><div class="ans"><p>Inside <code>&lt;?php ... ?&gt;</code> tags in a file with .php extension; the server runs the PHP and sends plain HTML to the browser.</p></div></details>
+<details><summary>Differentiate between echo and print. Differentiate between define() and const.</summary><div class="ans"><p>echo takes several arguments and returns nothing; print takes one and returns 1. Both define constants; const is used at the top level and is read at compile time, define() can be used inside conditions.</p></div></details>
+<details><summary>Explain the data types in PHP with examples.</summary><div class="ans"><p>Integer, float, string, boolean, array, object, NULL and resource, as in the table above.</p></div></details>
+<ul class="check"><li><label><input type="checkbox" data-k="1-1"><span>I can install XAMPP and run a PHP file</span></label></li><li><label><input type="checkbox" data-k="1-2"><span>I can explain variables, constants and data types</span></label></li><li><label><input type="checkbox" data-k="1-3"><span>I can use echo, print, print_r, var_dump</span></label></li><li><label><input type="checkbox" data-k="1-4"><span>I know all operator groups</span></label></li></ul></div></section>
+
+<!-- UNIT II -->
+<section class="unit" id="unit2" style="--u:var(--u2)"><div class="no">Unit II</div><h2>Programming with PHP</h2>
+<p class="cov">Conditional statements, ? operator, loops, arrays (indexed, associative, multidimensional), creating, accessing, manipulating, foreach, array functions, include and require, implicit and explicit casting.</p>
+<div class="topic"><h3>Conditional statements</h3>
+<p>Conditions let a program choose. <code>if</code> runs a block only when the condition is true; <code>if-else</code> chooses between two blocks; <code>elseif</code> chains several; <code>switch</code> compares one value with many cases.</p>
+<pre>$marks = 72;
+if ($marks &gt;= 75)      { echo "Distinction"; }
+elseif ($marks &gt;= 40)  { echo "Pass"; }
+else                   { echo "Fail"; }
+
+$day = 3;
+switch ($day) {
+  case 1:  echo "Mon"; break;      // break stops fall-through
+  case 3:  echo "Wed"; break;
+  default: echo "Other";
+}
+echo ($marks &gt;= 40) ? "Pass" : "Fail";   // ? : operator, a one-line if-else</pre>
+<p>The <b>? operator</b> (ternary) has three parts: condition ? value-if-true : value-if-false. PHP 8 also has <code>match</code>, a stricter and shorter switch that returns a value.</p></div>
+<div class="topic"><h3>Looping statements</h3>
+<p>A loop repeats a block. <b>while</b> checks the condition first; <b>do...while</b> runs once before checking; <b>for</b> is used when the number of repeats is known.</p>
+<pre>$i = 1;
+while ($i &lt;= 5) { echo $i; $i++; }          // 12345
+
+$j = 10;
+do { echo $j; $j++; } while ($j &lt;= 5);       // prints 10 once
+
+for ($k = 1; $k &lt;= 5; $k++) { echo $k; }     // init; condition; update
+
+// table of 7
+for ($n = 1; $n &lt;= 10; $n++) { echo "7 x $n = " . 7*$n . "&lt;br&gt;"; }</pre>
+<p><code>break</code> leaves the loop completely; <code>continue</code> skips to the next round. The <b>foreach</b> loop is made for arrays (see below).</p></div>
+<div class="topic"><h3>Arrays: what, types, creating, accessing</h3>
+<p>An <b>array</b> is one variable that holds many values, like a row of lockers, each with a number or a name (the <b>key</b>) and a value.</p>
+<div class="tw"><table><tr><th>Type</th><th>Keys</th><th>Example</th></tr><tr><td>Indexed</td><td>Numbers from 0</td><td><code>$f = ["apple", "mango"];</code> then <code>$f[0]</code></td></tr><tr><td>Associative</td><td>Names (strings)</td><td><code>$s = ["name" =&gt; "Asha", "age" =&gt; 20];</code> then <code>$s["name"]</code></td></tr><tr><td>Multidimensional</td><td>Arrays inside arrays</td><td><code>$m = [[1,2],[3,4]];</code> then <code>$m[1][0]</code> is 3</td></tr></table></div>
+<pre>$colors = array("red", "green");        // old syntax
+$colors[] = "blue";                     // add at end
+$student = ["name" =&gt; "Asha", "marks" =&gt; [80, 75]];
+echo $student["marks"][1];              // 75
+echo count($colors);                    // 3
+
+foreach ($colors as $c) { echo $c; }                    // values only
+foreach ($student as $key =&gt; $val) { echo "$key"; }     // keys and values</pre></div>
+<div class="topic"><h3>Manipulating arrays and array functions</h3>
+<div class="tw"><table><tr><th>Function</th><th>Job</th></tr><tr><td><code>count($a)</code></td><td>Number of elements</td></tr><tr><td><code>array_push, array_pop</code></td><td>Add / remove at the end</td></tr><tr><td><code>array_unshift, array_shift</code></td><td>Add / remove at the start</td></tr><tr><td><code>sort, rsort</code></td><td>Sort values ascending / descending</td></tr><tr><td><code>asort, ksort, arsort, krsort</code></td><td>Sort associative arrays by value or key</td></tr><tr><td><code>array_merge, array_slice, array_splice</code></td><td>Join, cut a part, remove or replace a part</td></tr><tr><td><code>in_array, array_search, array_key_exists</code></td><td>Search</td></tr><tr><td><code>array_keys, array_values, array_reverse</code></td><td>Get keys, get values, reverse</td></tr><tr><td><code>array_sum, array_unique</code></td><td>Total; remove duplicates</td></tr><tr><td><code>implode, explode</code></td><td>Array to string / string to array</td></tr><tr><td><code>unset($a[1])</code></td><td>Delete an element</td></tr></table></div>
+<pre>$n = [5, 3, 9];
+sort($n);                          // [3,5,9]
+echo implode(", ", $n);            // 3, 5, 9
+print_r(explode(" ", "web tech")); // Array ( [0] =&gt; web [1] =&gt; tech )
+echo array_sum($n);                // 17</pre></div>
+<div class="topic"><h3>include and require, and type casting</h3>
+<p>Large sites reuse code, such as a header and footer, by putting it in separate files and loading them. <code>include "header.php";</code> loads the file; if it is missing, PHP gives a <b>warning</b> and continues. <code>require "config.php";</code> gives a <b>fatal error</b> and stops. The variants <code>include_once</code> and <code>require_once</code> load a file only once, avoiding repeated definitions. Use <code>require</code> for essential files (database settings) and <code>include</code> for optional parts.</p>
+<p><b>Casting</b> is converting a value from one type to another. <b>Implicit</b> casting (type juggling) is done by PHP automatically: <code>"5" + 3</code> gives 8, and <code>"5" . 3</code> gives "53". <b>Explicit</b> casting is done by you with the type in brackets.</p>
+<pre>$a = "10 apples";
+$b = (int) $a;          // 10
+$c = (float) "3.5";     // 3.5
+$d = (string) 25;       // "25"
+$e = (bool) 0;          // false
+$f = (array) "x";       // ["x"]
+echo intval("42abc"), settype($a, "integer");</pre></div>
+<div class="topic"><h3>Teaching notes for Unit II: explained in simple words</h3>
+<h4>1. Conditional statements: making decisions</h4>
+<p>A program that only runs line after line is like a train on one track. Real programs must <b>decide</b>: if the password is right, open the account, otherwise show an error. This is what conditional statements do. The condition inside the brackets is an expression that is either true or false. In PHP, these values count as false: <code>false</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>"0"</code>, an empty array and <code>null</code>; everything else is true. The <b>if</b> statement runs its block only when the condition is true. <b>if-else</b> gives two paths. <b>elseif</b> (or <code>else if</code>) tests several conditions one after another and runs the first that is true; the rest are skipped. Conditions can be joined with <code>&amp;&amp;</code> (both true), <code>||</code> (any true) and <code>!</code> (not), and <b>if statements can be nested</b> inside each other.</p>
+<pre>$age = 20; $hasId = true;
+if ($age &gt;= 18 &amp;&amp; $hasId) { echo "You can vote"; }
+else                        { echo "You cannot vote"; }
+
+// grade program
+$m = 68;
+if ($m &gt;= 75)      echo "A";
+elseif ($m &gt;= 60)  echo "B";      // prints B
+elseif ($m &gt;= 40)  echo "C";
+else               echo "Fail";</pre>
+<p>The <b>switch</b> statement is neater when one variable is compared with many fixed values (menu choice, day number). PHP jumps to the matching <code>case</code> and keeps running downwards until it meets <code>break</code>, so forgetting break makes the next cases run too (<b>fall-through</b>). The <code>default</code> case runs when nothing matches. switch compares loosely (like <code>==</code>).</p>
+<pre>$op = "*"; $a = 6; $b = 3;
+switch ($op) {
+  case "+": echo $a + $b; break;
+  case "-": echo $a - $b; break;
+  case "*": echo $a * $b; break;     // 18
+  case "/": echo $a / $b; break;
+  default:  echo "Invalid operator";
+}</pre>
+<p>The <b>? operator</b> (ternary) is a short form of if-else for simple cases, written as <code>condition ? value_if_true : value_if_false</code>. It is called ternary because it has three parts. A related short form is <code>?:</code> (Elvis) and the null coalescing operator <code>??</code>, which gives a default if a variable is not set: <code>$city = $_POST["city"] ?? "Unknown";</code>.</p>
+<pre>$n = 7;
+echo ($n % 2 == 0) ? "Even" : "Odd";                 // Odd
+$big = ($a &gt; $b) ? $a : $b;                           // maximum of two numbers</pre>
+<h4>2. Looping statements: repeating work</h4>
+<p>If you must print the numbers 1 to 100, you do not write 100 echo lines. A <b>loop</b> repeats a block of code while a condition stays true. Every loop needs three things: a <b>starting value</b>, a <b>condition</b> to continue, and an <b>update</b> that moves toward the end; forget the update and you get an infinite loop. The <b>while loop</b> checks the condition <b>before</b> each round, so if it is false at the start the body never runs (an <i>entry-controlled</i> loop). The <b>do...while loop</b> runs the body <b>first</b> and checks afterwards, so it always runs at least once (an <i>exit-controlled</i> loop; a menu shown at least once is a good use). The <b>for loop</b> puts start, condition and update in one line, and is the best choice when you know how many times to repeat. <code>break</code> stops the loop at once; <code>continue</code> skips the rest of the current round.</p>
+<pre>// sum of 1 to 10
+$sum = 0;
+for ($i = 1; $i &lt;= 10; $i++) { $sum += $i; }
+echo $sum;                                    // 55
+
+// factorial using while
+$n = 5; $f = 1; $i = 1;
+while ($i &lt;= $n) { $f *= $i; $i++; }
+echo $f;                                      // 120
+
+// star pattern (nested loops)
+for ($r = 1; $r &lt;= 4; $r++) {
+  for ($c = 1; $c &lt;= $r; $c++) echo "*";
+  echo "&lt;br&gt;";
+}
+
+// do...while: runs once even though condition is false
+$x = 10;
+do { echo $x; } while ($x &lt; 5);               // 10</pre>
+<h4>3. Arrays: what, why, and the three types</h4>
+<p>Suppose you must store the marks of 60 students. Making 60 separate variables is impossible to manage. An <b>array</b> is <b>one variable that stores many values</b>, like a row of numbered lockers or a cupboard with labelled shelves. Each value sits at a position called the <b>key</b> (or index). PHP arrays are very flexible: they can hold mixed types, grow and shrink automatically, and are really ordered maps of key to value.</p>
+<p>An <b>indexed array</b> uses numbers as keys, starting from 0 and increasing by one automatically. An <b>associative array</b> uses names (strings) as keys, which makes the code readable (<code>$student["name"]</code> rather than <code>$student[0]</code>); it is like a dictionary and is the form used for database rows. A <b>multidimensional array</b> is an array whose elements are arrays, used for tables, matrices and lists of records; two indexes are needed to reach a value (row and column).</p>
+<pre>// Indexed
+$fruits = ["Apple", "Banana", "Mango"];
+echo $fruits[1];                   // Banana
+$fruits[] = "Orange";              // add at the end (index 3)
+
+// Associative
+$stu = ["name" =&gt; "Asha", "course" =&gt; "BCA", "marks" =&gt; 82];
+echo $stu["course"];               // BCA
+$stu["city"] = "Kanpur";           // add a new key
+
+// Multidimensional
+$marks = [
+  ["Asha", 82, 75],
+  ["Ravi", 67, 71],
+];
+echo $marks[1][0];                 // Ravi
+echo $marks[0][2];                 // 75</pre>
+<h4>4. Creating, accessing, manipulating and displaying arrays</h4>
+<p><b>Creating:</b> use the short bracket form <code>[ ]</code> or the old <code>array( )</code>; <code>range(1, 10)</code> makes a number array; <code>explode</code> makes one from a string. <b>Accessing:</b> use the key in square brackets; reading a key that does not exist gives a warning, so check first with <code>isset($a["k"])</code> or <code>array_key_exists()</code>. <b>Manipulating:</b> add (<code>$a[]=</code>, <code>array_push</code>, <code>array_unshift</code>), remove (<code>array_pop</code>, <code>array_shift</code>, <code>unset</code>, <code>array_splice</code>), change (<code>$a[2] = "new"</code>), sort, search, merge. <b>Displaying:</b> <code>print_r($a)</code> and <code>var_dump($a)</code> show the full structure for debugging (wrap in <code>&lt;pre&gt;</code> for neat output), while the <b>foreach</b> loop prints each element nicely.</p>
+<p>The <b>foreach</b> loop is made for arrays. It automatically goes from the first element to the last, with no counter, no length and no chance of an out-of-range index. The form <code>foreach ($arr as $value)</code> gives each value; the form <code>foreach ($arr as $key =&gt; $value)</code> gives the key as well. For a multidimensional array, use a foreach inside a foreach. Putting <code>&amp;</code> before <code>$value</code> lets you change the original elements.</p>
+<pre>$stu = ["name" =&gt; "Asha", "course" =&gt; "BCA", "marks" =&gt; 82];
+foreach ($stu as $k =&gt; $v) { echo "$k : $v&lt;br&gt;"; }
+
+$marks = [["Asha", 82], ["Ravi", 67]];
+echo "&lt;table border='1'&gt;";
+foreach ($marks as $row) {
+  echo "&lt;tr&gt;";
+  foreach ($row as $cell) echo "&lt;td&gt;$cell&lt;/td&gt;";
+  echo "&lt;/tr&gt;";
+}
+echo "&lt;/table&gt;";
+
+$n = [1, 2, 3];
+foreach ($n as &amp;$x) { $x = $x * 10; }   // $n is now [10, 20, 30]
+unset($x);</pre>
+<h4>5. Using array functions</h4>
+<p>PHP has more than seventy ready-made array functions. They are easier to learn in groups. <b>Count and test:</b> <code>count</code> (how many), <code>is_array</code>, <code>in_array</code> (is this value present?), <code>array_key_exists</code>. <b>Add and remove:</b> <code>array_push</code> and <code>array_pop</code> work at the end (like a stack), <code>array_unshift</code> and <code>array_shift</code> work at the start. <b>Sort:</b> <code>sort</code> and <code>rsort</code> (values, keys are renumbered), <code>asort</code> and <code>arsort</code> (by value, keys kept), <code>ksort</code> and <code>krsort</code> (by key), <code>usort</code> (your own comparison). <b>Combine and cut:</b> <code>array_merge</code>, <code>array_slice</code> (copy a part), <code>array_splice</code> (remove or replace a part in place), <code>array_combine</code>, <code>array_chunk</code>. <b>Transform:</b> <code>array_map</code>, <code>array_filter</code>, <code>array_reduce</code>. <b>Maths:</b> <code>array_sum</code>, <code>array_product</code>, <code>max</code>, <code>min</code>, <code>array_unique</code>. <b>Conversion:</b> <code>implode</code>, <code>explode</code>, <code>array_keys</code>, <code>array_values</code>, <code>array_flip</code>, <code>array_reverse</code>.</p>
+<pre>$a = [40, 10, 30, 20];
+sort($a);                      // [10, 20, 30, 40]
+rsort($a);                     // [40, 30, 20, 10]
+echo max($a), min($a), array_sum($a);        // 40 10 100
+var_dump(in_array(30, $a));    // true
+$p = ["b" =&gt; 2, "a" =&gt; 1, "c" =&gt; 3];
+ksort($p);                     // a, b, c
+arsort($p);                    // c=3, b=2, a=1
+$sq = array_map(fn($x) =&gt; $x * $x, [1, 2, 3]);   // [1, 4, 9]
+$ev = array_filter([1, 2, 3, 4], fn($x) =&gt; $x % 2 == 0);  // [2, 4]
+echo implode("-", [1, 2, 3]);  // 1-2-3</pre>
+<h4>6. Including and requiring files</h4>
+<p>Every page of a website has the same menu, header, footer and database settings. Copying them into 50 files is wasteful, and a menu change would have to be made 50 times. Instead we keep each shared part in <b>one file</b> and load it where needed with <code>include</code> or <code>require</code>. PHP simply pastes the content of that file at that point. The only difference is what happens when the file is missing: <code>include</code> shows a <b>warning</b> and the script <b>carries on</b>, while <code>require</code> raises a <b>fatal error</b> and the script <b>stops</b>. So use <code>require</code> for files without which the page cannot work (database connection, functions) and <code>include</code> for optional parts (an advertisement block). The versions <code>include_once</code> and <code>require_once</code> make sure the file is loaded only once, which prevents errors such as "cannot redeclare function".</p>
+<pre>// header.php   : &lt;nav&gt;Home | About | Contact&lt;/nav&gt;
+// config.php   : &lt;?php $host = "localhost"; $user = "root"; ?&gt;
+// index.php
+&lt;?php
+require_once "config.php";        // must exist
+include "header.php";             // menu on every page
+echo "Welcome to $host";
+include "footer.php";
+?&gt;</pre>
+<h4>7. Implicit and explicit casting</h4>
+<p>PHP is <b>loosely typed</b>: you never declare the type of a variable, and PHP converts values when needed. <b>Implicit casting</b> (type juggling) is this automatic conversion done by PHP inside expressions. When you add a number and a numeric string, PHP converts the string: <code>"5" + 3</code> is 8. When you join with the dot, PHP converts numbers to strings: <code>5 . 3</code> is "53". In a condition any value is converted to true or false. A string like "10 apples" gives 10 in arithmetic (with a warning in PHP 8), while text with no number gives an error in PHP 8. <b>Explicit casting</b> means you force the conversion by writing the target type in brackets before the value: <code>(int)</code>, <code>(float)</code>, <code>(string)</code>, <code>(bool)</code>, <code>(array)</code>, <code>(object)</code>. The functions <code>intval()</code>, <code>floatval()</code>, <code>strval()</code> and <code>settype()</code> do the same. Casting a float to int cuts off the decimals (it does not round), so <code>(int) 9.99</code> is 9. Use <code>gettype()</code> or <code>var_dump()</code> to see the current type, and <code>===</code> when you do not want automatic conversion.</p>
+<pre>var_dump("5" + 3);          // int(8)      implicit
+var_dump("5" . 3);          // string(2) "53"
+var_dump("abc" == 0);       // false in PHP 8 (true in PHP 7!)
+
+$x = "123abc";
+var_dump((int) $x);         // int(123)   explicit
+var_dump((int) 9.99);       // int(9)
+var_dump((bool) "0");       // bool(false)
+var_dump((string) true);    // string(1) "1"
+var_dump((array) "hi");     // array(1) { [0]=&gt; "hi" }</pre>
+<div class="note exam"><b class="nt">How to answer in the exam</b><p>Loops and conditions are always asked as programs: print a table, factorial, Fibonacci, prime check, pattern. Write the logic in steps first, then the code, then the output. For arrays, write one example of each type and show foreach with keys and values.</p></div></div>
+<div class="topic"><h3>Likely questions and checklist</h3>
+<details><summary>Explain switch with an example. Difference between while and do-while.</summary><div class="ans"><p>switch selects one block by matching a value, using break. while tests first and may never run; do-while runs at least once.</p></div></details>
+<details><summary>What is an array? Explain its types.</summary><div class="ans"><p>A variable holding many values. Indexed (numeric keys), associative (named keys), multidimensional (array of arrays), with examples.</p></div></details>
+<details><summary>Differentiate include and require.</summary><div class="ans"><p>include gives a warning and the script continues; require gives a fatal error and stops.</p></div></details>
+<details><summary>Explain implicit and explicit casting.</summary><div class="ans"><p>Implicit is automatic conversion by PHP in an expression; explicit is forced by writing (int), (float), (string), (bool).</p></div></details>
+<ul class="check"><li><label><input type="checkbox" data-k="2-1"><span>I can write if, switch and the ? operator</span></label></li><li><label><input type="checkbox" data-k="2-2"><span>I can write while, do-while, for, foreach</span></label></li><li><label><input type="checkbox" data-k="2-3"><span>I can create and loop all three array types</span></label></li><li><label><input type="checkbox" data-k="2-4"><span>I know ten array functions</span></label></li></ul></div></section>
+
+<!-- UNIT III -->
+<section class="unit" id="unit3" style="--u:var(--u3)"><div class="no">Unit III</div><h2>Functions, strings, objects and forms</h2>
+<p class="cov">Functions, date and time, strings, classes and objects, properties, methods, overloading, inheritance, constructor and destructor, HTML forms and handling form data.</p>
+<div class="topic"><h3>Functions</h3>
+<p>A <b>function</b> is a named block of code that does one job and can be used again and again. Define it with <code>function</code>, call it by its name. Values given to it are <b>parameters</b>; <code>return</code> sends a result back.</p>
+<pre>function add($a, $b = 10) {         // $b has a default value
+  return $a + $b;
+}
+echo add(5, 3);                      // 8
+echo add(5);                         // 15
+
+function swap(&amp;$x, &amp;$y) { $t = $x; $x = $y; $y = $t; }   // pass by reference
+function area(int $r): float { return 3.14 * $r * $r; }  // typed (PHP 7+)</pre>
+<p>By default arguments are passed <b>by value</b> (a copy); with <code>&amp;</code> they are passed <b>by reference</b> (the original changes). Variables inside a function are local.</p></div>
+<div class="topic"><h3>Date and time</h3>
+<pre>echo date("d-m-Y");           // 23-11-2026
+echo date("D, d M Y h:i:s A"); // Mon, 23 Nov 2026 10:30:00 AM
+echo time();                  // seconds since 1 Jan 1970
+$t = mktime(0,0,0,12,25,2026);
+echo date("l", $t);           // weekday name
+echo strtotime("+1 week");
+date_default_timezone_set("Asia/Kolkata");
+echo checkdate(2, 30, 2026) ? "valid" : "invalid";   // invalid</pre>
+<p>Format letters: <code>d</code> day, <code>m</code> month number, <code>M</code> short month, <code>F</code> full month, <code>Y</code> 4-digit year, <code>y</code> 2-digit, <code>H</code> 24-hour, <code>h</code> 12-hour, <code>i</code> minutes, <code>s</code> seconds, <code>A</code> AM/PM, <code>D</code> short day, <code>l</code> full day. Newer code uses the <code>DateTime</code> class.</p></div>
+<div class="topic"><h3>Strings and string functions</h3>
+<div class="tw"><table><tr><th>Function</th><th>Job (example)</th></tr><tr><td><code>strlen($s)</code></td><td>Length: <code>strlen("web")</code> is 3</td></tr><tr><td><code>strtoupper, strtolower, ucfirst, ucwords</code></td><td>Change case</td></tr><tr><td><code>strrev($s)</code></td><td>Reverse text</td></tr><tr><td><code>strpos($s, "x")</code></td><td>Position of first match (false if none)</td></tr><tr><td><code>substr($s, 1, 3)</code></td><td>Part of a string</td></tr><tr><td><code>str_replace("a","b",$s)</code></td><td>Replace text</td></tr><tr><td><code>trim, ltrim, rtrim</code></td><td>Remove spaces</td></tr><tr><td><code>str_word_count, strcmp, str_repeat</code></td><td>Count words, compare, repeat</td></tr><tr><td><code>htmlspecialchars($s)</code></td><td>Make user text safe to show</td></tr><tr><td><code>explode, implode</code></td><td>String to array and back</td></tr></table></div>
+<pre>$s = "Web Technology";
+echo strlen($s);                      // 14
+echo strtoupper($s);                  // WEB TECHNOLOGY
+echo substr($s, 4);                   // Technology
+echo str_replace("Web", "PHP", $s);   // PHP Technology
+echo strrev("madam") === "madam" ? "palindrome" : "no";</pre></div>
+<div class="topic"><h3>Classes and objects</h3>
+<p>A <b>class</b> is a blueprint (like a plan for a house); an <b>object</b> is a real thing made from it (the house). A class has <b>properties</b> (variables that hold data) and <b>methods</b> (functions that act on the data). Objects are created with <code>new</code> and accessed with the arrow <code>-&gt;</code>; <code>$this</code> means the current object.</p>
+<pre>class Student {
+  public $name;                          // properties
+  private $marks;
+  function __construct($n, $m) {         // constructor: runs on creation
+    $this-&gt;name = $n; $this-&gt;marks = $m;
+  }
+  function show() { return "$this-&gt;name: $this-&gt;marks"; }   // method
+  function __destruct() { echo "Object removed"; }            // destructor
+}
+$s1 = new Student("Asha", 82);
+echo $s1-&gt;name;        // access property
+echo $s1-&gt;show();      // call method</pre>
+<p><b>Access modifiers:</b> <code>public</code> (anywhere), <code>protected</code> (class and its children), <code>private</code> (only that class). <b>Constructor</b> <code>__construct()</code> runs automatically when an object is created and sets initial values. <b>Destructor</b> <code>__destruct()</code> runs when the object is destroyed or the script ends, used to close files or connections.</p>
+<h4>Inheritance</h4>
+<p>A child class takes all public and protected members of a parent class using <code>extends</code>, and can add or change (override) them. It saves repeated code. Use <code>parent::</code> to call the parent version. PHP allows only <b>single inheritance</b> (one parent); traits and interfaces give extra reuse.</p>
+<pre>class Person { public $name = "Ravi"; function hello() { return "Hi $this-&gt;name"; } }
+class Teacher extends Person {
+  function hello() { return parent::hello() . ", I teach PHP"; }   // override
+}
+echo (new Teacher)-&gt;hello();</pre>
+<h4>Overloading</h4>
+<p>In PHP, <b>overloading</b> does not mean the same method name with different parameters as in Java. It means <b>creating properties and methods dynamically</b> through <b>magic methods</b> that PHP calls when something undefined or inaccessible is used: <code>__get($name)</code> and <code>__set($name,$value)</code> (properties), <code>__call($name,$args)</code> (methods), <code>__isset</code>, <code>__unset</code>.</p>
+<pre>class Magic {
+  private $data = [];
+  function __set($k, $v) { $this-&gt;data[$k] = $v; }
+  function __get($k)     { return $this-&gt;data[$k] ?? "none"; }
+  function __call($m, $a){ return "Called $m with " . implode(",", $a); }
+}
+$o = new Magic; $o-&gt;city = "Kanpur";
+echo $o-&gt;city, $o-&gt;anything(1, 2);</pre></div>
+<div class="topic"><h3>HTML forms and handling form data</h3>
+<p>A form collects input from the user and sends it to the server. Two methods: <b>GET</b> puts data in the URL (visible, limited, for searching) and <b>POST</b> puts it in the request body (hidden, for passwords and large data). PHP receives the data in the <b>superglobal arrays</b> <code>$_GET</code>, <code>$_POST</code> and <code>$_REQUEST</code>, using the input <code>name</code> as the key.</p>
+<pre>&lt;!-- form.html --&gt;
+&lt;form action="result.php" method="post"&gt;
+  Name: &lt;input type="text" name="uname"&gt;
+  Gender: &lt;input type="radio" name="g" value="F"&gt; F &lt;input type="radio" name="g" value="M"&gt; M
+  Hobbies: &lt;input type="checkbox" name="h[]" value="code"&gt; Code
+  City: &lt;select name="city"&gt;&lt;option&gt;Kanpur&lt;/option&gt;&lt;option&gt;Delhi&lt;/option&gt;&lt;/select&gt;
+  &lt;input type="submit" value="Send"&gt;
+&lt;/form&gt;
+
+&lt;?php // result.php
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  $name = htmlspecialchars(trim($_POST["uname"] ?? ""));
+  if ($name === "") { echo "Name is required"; }
+  else { echo "Welcome, $name"; }
+}
+?&gt;</pre>
+<div class="note tip"><b class="nt">Remember</b><p>Never trust form input. Check that it is not empty (<code>isset</code>, <code>empty</code>), clean it with <code>trim</code> and <code>htmlspecialchars</code> (stops XSS), and later use prepared statements for the database (stops SQL injection).</p></div></div>
+<div class="topic"><h3>Teaching notes for Unit III: explained in simple words</h3>
+<h4>1. Functions: why do we need them?</h4>
+<p>Imagine you have to print a student report card for 500 students. Writing the same twenty lines of code 500 times would be tiring and full of mistakes. Instead, you write those lines once, give them a name, and call that name 500 times. That named block is a <b>function</b>. It works like a mixie at home: you put something in (the input), press a button (the call), and you get something out (the result). The advantages are <b>reusability</b> (write once, use many times), <b>easy reading</b> (a long program is cut into small parts), <b>easy testing and fixing</b> (a bug is fixed in one place), and <b>team work</b> (each person writes different functions). PHP has two kinds: <b>built-in functions</b> (strlen, date, count, sort and thousands more) and <b>user-defined functions</b> written by the programmer.</p>
+<h4>2. Defining and calling a function</h4>
+<p>A function is defined with the keyword <code>function</code>, then a name, then brackets holding the <b>parameters</b> (the inputs), then the body in curly braces. The name follows the same rules as a variable but has no dollar sign, and function names are <b>not case-sensitive</b>. Defining a function does nothing by itself; it only runs when it is <b>called</b>. The values you give at the time of calling are the <b>arguments</b>. In PHP a function can be called before it appears in the file if it is defined at the top level.</p>
+<pre>function greet($name) {            // definition: $name is a parameter
+  echo "Hello, $name!&lt;br&gt;";
+}
+greet("Asha");                     // call: "Asha" is the argument
+greet("Ravi");                     // same code used again
+
+function welcome($name = "Guest") {   // default parameter value
+  echo "Welcome, $name";
+}
+welcome();                         // Welcome, Guest
+welcome("Neha");                   // Welcome, Neha</pre>
+<h4>3. Returning a value from a function</h4>
+<p>A function can either <b>show</b> something with echo or <b>give back</b> a value to the place where it was called, using <code>return</code>. Returning is more useful because the caller can store the value, calculate with it or print it. As soon as <code>return</code> runs, the function ends, and any code after it is skipped. A function can return only <b>one</b> value, but that value may be an <b>array</b>, which is how we return many values together. If there is no return, the function gives back <code>NULL</code>.</p>
+<pre>function square($n) { return $n * $n; }
+$a = square(5);                    // $a is 25
+echo square(4) + 1;                // 17
+
+function minMax($arr) {            // returning many values as an array
+  return [min($arr), max($arr)];
+}
+[$low, $high] = minMax([4, 9, 2]); // $low = 2, $high = 9
+
+function fact($n) {                // recursion: a function calling itself
+  if ($n &lt;= 1) return 1;
+  return $n * fact($n - 1);
+}
+echo fact(5);                      // 120</pre>
+<p><b>Call by value and call by reference.</b> Normally PHP sends a <b>copy</b> of the argument, so changes inside the function do not affect the original variable (like giving a photocopy of your certificate). If you put <code>&amp;</code> before the parameter, the function receives the <b>original</b> and can change it (like handing over the real certificate). <b>Scope:</b> a variable created inside a function is local and disappears when the function ends; to use an outside (global) variable, write <code>global $x;</code> inside; a <code>static</code> variable remembers its value between calls, useful for counters.</p>
+<h4>4. Date and time functions</h4>
+<p>Web pages often need the date and time: showing today on a page, calculating age, setting deadlines, saving the time of a message. PHP stores a moment as a <b>timestamp</b>, which is the number of seconds since <b>1 January 1970 (the Unix epoch)</b>. <code>time()</code> gives the current timestamp, and <code>date(format, timestamp)</code> turns a timestamp into readable text; if you leave out the timestamp it uses now. The server time zone decides what time you see, so set it with <code>date_default_timezone_set("Asia/Kolkata")</code> or in php.ini. <code>mktime(hour, minute, second, month, day, year)</code> makes a timestamp for a chosen date (note the odd order). <code>strtotime("text")</code> converts English phrases such as "tomorrow", "+1 week" or "25 December 2026" into a timestamp. <code>checkdate(month, day, year)</code> tells whether a date really exists.</p>
+<pre>date_default_timezone_set("Asia/Kolkata");
+echo date("d/m/Y");                       // 23/11/2026
+echo date("l, jS F Y");                   // Monday, 23rd November 2026
+echo date("h:i:s A");                     // 10:30:15 AM
+
+$dob = strtotime("2004-08-15");
+$age = floor((time() - $dob) / (365.25 * 24 * 60 * 60));   // age in years
+echo "Age: $age";
+
+$d1 = new DateTime("2026-01-01");         // modern object style
+$d2 = new DateTime("2026-12-25");
+echo $d1-&gt;diff($d2)-&gt;days;                // 358 days between</pre>
+<p>Other useful functions: <code>getdate()</code> (returns an array with day, month, year, hours, weekday), <code>localtime()</code>, <code>date_create()</code>, <code>date_diff()</code>, <code>microtime()</code> (to measure how long code takes).</p>
+<h4>5. Strings and string functions</h4>
+<p>A <b>string</b> is a sequence of characters such as a name, an address or a whole paragraph. Strings can be written in <b>single quotes</b> (printed exactly as typed) or <b>double quotes</b> (variables and escape characters like <code>\n</code> and <code>\t</code> are processed). Characters are numbered from 0, and <code>$s[0]</code> is the first character. Because most user input and database data is text, string functions are among the most used. They fall into groups. <b>Measuring and changing case:</b> <code>strlen</code>, <code>strtoupper</code>, <code>strtolower</code>, <code>ucfirst</code>, <code>ucwords</code>. <b>Cleaning:</b> <code>trim</code> removes spaces at both ends, <code>htmlspecialchars</code> turns &lt; and &amp; into safe codes. <b>Searching:</b> <code>strpos</code> (position of the first match, or false), <code>strrpos</code> (last), <code>strstr</code> (from the match to the end), <code>substr_count</code>. <b>Cutting and replacing:</b> <code>substr</code>, <code>str_replace</code>, <code>substr_replace</code>. <b>Comparing:</b> <code>strcmp</code> (0 if equal), <code>strcasecmp</code> (ignore case). <b>Splitting and joining:</b> <code>explode</code> and <code>implode</code>. <b>Others:</b> <code>strrev</code>, <code>str_repeat</code>, <code>str_word_count</code>, <code>wordwrap</code>, <code>nl2br</code>, <code>number_format</code>, <code>md5</code> and <code>password_hash</code> (for passwords, always prefer password_hash).</p>
+<pre>$s = "  PHP is fun  ";
+echo strlen($s);                       // 14
+echo trim($s);                         // "PHP is fun"
+echo ucwords("web technology");        // Web Technology
+var_dump(strpos("hello", "l"));        // int(2)
+echo substr("programming", 0, 7);      // program
+echo str_word_count("I love PHP");     // 3
+
+// count vowels
+$t = "education"; $v = 0;
+for ($i = 0; $i &lt; strlen($t); $i++) {
+  if (strpos("aeiou", $t[$i]) !== false) $v++;
+}
+echo $v;                               // 5
+
+// palindrome
+$w = "level";
+echo ($w === strrev($w)) ? "Palindrome" : "Not palindrome";</pre>
+<div class="note tip"><b class="nt">Common trap</b><p><code>strpos()</code> returns 0 when the match is at the very start, and 0 also looks like false. So always test with <code>!== false</code>, not <code>if (strpos(...))</code>.</p></div>
+<h4>6. Classes and objects</h4>
+<p>Until now we wrote programs as a list of steps. <b>Object-oriented programming (OOP)</b> instead models the real world. Think of a <b>blueprint</b> for a car: it says every car has a colour, a speed (the data) and can start, stop and accelerate (the actions). The blueprint is the <b>class</b>. A real car built from it is an <b>object</b> (also called an <b>instance</b>). Many objects can be made from one class, each with its own values: a red car and a blue car. The data of a class are called <b>properties</b> and the actions are <b>methods</b> (functions inside a class).</p>
+<p>OOP has four main ideas, useful for exam answers: <b>encapsulation</b> (data and methods are packed together and data can be hidden using private), <b>inheritance</b> (a child class reuses a parent), <b>polymorphism</b> (the same method name behaves differently in different classes), and <b>abstraction</b> (show only what is needed, hide the details).</p>
+<pre>class Car {
+  public $brand;                 // properties
+  public $color = "white";
+  public function __construct($b, $c) { $this-&gt;brand = $b; $this-&gt;color = $c; }
+  public function describe() {   // method
+    return "A $this-&gt;color $this-&gt;brand";
+  }
+}
+$c1 = new Car("Tata", "red");     // creating objects
+$c2 = new Car("Maruti", "blue");
+echo $c1-&gt;describe();            // A red Tata
+echo $c2-&gt;brand;                 // Maruti  (accessing a property)
+$c2-&gt;color = "black";            // changing a property
+var_dump($c1 instanceof Car);    // true</pre>
+<p><b>Object properties</b> are accessed with the arrow <code>-&gt;</code> and no dollar sign after it (<code>$c1-&gt;brand</code>). Inside the class, <code>$this</code> means "the object that is running this code". <b>Object methods</b> are called the same way, with brackets. The three <b>visibility</b> levels are <code>public</code> (open to all), <code>protected</code> (only the class and its children) and <code>private</code> (only that class); to read a private property, a public method called a <b>getter</b> is written, and a <b>setter</b> changes it with checks. A <code>static</code> property or method belongs to the class itself, not to an object, and is accessed as <code>ClassName::name</code>; a class <code>const</code> is a fixed value inside a class.</p>
+<h4>7. Constructor and destructor</h4>
+<p>A <b>constructor</b> is a special method named <code>__construct()</code> that PHP runs <b>automatically at the moment an object is created</b>. It is used to give starting values, so that an object never exists in an empty state. It can take parameters, which you pass in the brackets after the class name in <code>new</code>. A <b>destructor</b>, <code>__destruct()</code>, runs automatically when the object is no longer needed: when it is set to <code>null</code>, goes out of scope, or the script ends. It is used for cleaning up, such as closing a file or a database connection. A constructor has no return value, and a class can have only one constructor in PHP (unlike Java).</p>
+<pre>class FileLogger {
+  private $fh;
+  function __construct($file) { $this-&gt;fh = fopen($file, "a"); echo "Opened&lt;br&gt;"; }
+  function write($t) { fwrite($this-&gt;fh, $t . "\n"); }
+  function __destruct() { fclose($this-&gt;fh); echo "Closed&lt;br&gt;"; }
+}
+$log = new FileLogger("log.txt");   // Opened
+$log-&gt;write("Hello");
+$log = null;                        // Closed  (destructor runs now)</pre>
+<h4>8. Inheritance</h4>
+<p>In a family, a child gets features from the parents. In the same way, <b>inheritance</b> lets a new class (the <b>child</b>, subclass or derived class) take over all the public and protected properties and methods of an existing class (the <b>parent</b>, superclass or base class) using the keyword <code>extends</code>. The child can then add new members or <b>override</b> an inherited method by writing it again with the same name. Inside the child, <code>parent::method()</code> calls the parent version, and <code>parent::__construct()</code> runs the parent constructor. The benefit is less repeated code and a clear hierarchy (Vehicle, then Car and Bike). PHP supports <b>single inheritance</b> (a class has only one parent), but it can be extended in a chain (multilevel), and several children can share one parent (hierarchical). To get something like multiple inheritance, PHP provides <b>traits</b> and <b>interfaces</b>. A method marked <code>final</code> cannot be overridden, and an <code>abstract</code> class is a half-finished base that cannot be instantiated.</p>
+<pre>class Vehicle {
+  protected $wheels;
+  function __construct($w) { $this-&gt;wheels = $w; }
+  function info() { return "Wheels: $this-&gt;wheels"; }
+}
+class Bike extends Vehicle {
+  function __construct() { parent::__construct(2); }     // use parent constructor
+  function info() { return "Bike. " . parent::info(); }   // override + reuse
+}
+echo (new Bike)-&gt;info();     // Bike. Wheels: 2</pre>
+<h4>9. Overloading (and how it differs from overriding)</h4>
+<p>Students coming from Java expect overloading to mean several methods with the same name but different parameters. <b>PHP does not allow that.</b> In PHP, <b>overloading means dynamically creating properties and methods</b> that were not declared in the class. PHP does this using <b>magic methods</b> (methods whose names begin with two underscores) which are called automatically when code touches something that does not exist or is not accessible. <code>__set($name, $value)</code> runs when a value is assigned to an inaccessible property; <code>__get($name)</code> runs when it is read; <code>__isset</code> and <code>__unset</code> run for isset() and unset(); <code>__call($name, $args)</code> runs when an undefined method is called on an object; <code>__callStatic</code> does the same for static calls. The <b>differences</b>: <b>overloading</b> is about members that are not defined (handled by magic methods); <b>overriding</b> is a child class redefining a method that the parent already has. If you need "different parameters", use default values, <code>func_get_args()</code> or variadic parameters <code>function sum(...$nums)</code>.</p>
+<pre>class Person {
+  private $data = [];
+  function __set($k, $v) { echo "Setting $k&lt;br&gt;"; $this-&gt;data[$k] = $v; }
+  function __get($k)     { return $this-&gt;data[$k] ?? "not set"; }
+  function __call($m, $a){ return "Method $m does not exist, args: " . implode(",", $a); }
+}
+$p = new Person;
+$p-&gt;city = "Kanpur";         // calls __set
+echo $p-&gt;city;               // calls __get, prints Kanpur
+echo $p-&gt;fly(1, 2);          // calls __call
+
+function sum(...$n) { return array_sum($n); }   // flexible number of arguments
+echo sum(1, 2, 3, 4);       // 10</pre>
+<h4>10. Creating an HTML form</h4>
+<p>Websites need input from visitors: a login, a registration, a search or a feedback message. The <b>HTML form</b> gives the fields, and <b>PHP</b> processes what is submitted. The <code>&lt;form&gt;</code> tag has two key attributes: <code>action</code> (which file will receive the data; empty means the same page) and <code>method</code> (get or post). Each input needs a <code>name</code>, because PHP uses this name as the key to find the value. Common controls: text box, password, radio buttons (one choice, same name), check boxes (many choices, use <code>name="h[]"</code> to get an array), drop-down <code>select</code>, <code>textarea</code>, hidden field, file upload (needs <code>enctype="multipart/form-data"</code>), and the <code>submit</code> button.</p>
+<h4>11. Handling HTML form data in PHP</h4>
+<p>When the user presses submit, the browser sends all the name and value pairs to the server. PHP collects them in <b>superglobal arrays</b>, which are available everywhere without any setup: <code>$_GET</code> (data in the URL), <code>$_POST</code> (data in the body), <code>$_REQUEST</code> (both and cookies), <code>$_FILES</code> (uploads) and <code>$_SERVER</code> (information about the request, for example <code>$_SERVER["REQUEST_METHOD"]</code>). GET is used for searches and anything that can be bookmarked, and its data shows in the address bar; POST is for passwords, registration and big data, and does not show in the URL. Whichever you use, there are four steps: <b>receive</b> the data, <b>validate</b> it (is it empty, is it a valid e-mail or number?), <b>sanitise</b> it (remove extra spaces, convert special characters), and then <b>use</b> it (show a message or save it to the database). A good form also shows error messages and keeps the earlier input in the fields so that the user need not type it all again.</p>
+<pre>&lt;?php
+$errors = []; $name = $email = "";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  $name  = trim($_POST["name"] ?? "");
+  $email = trim($_POST["email"] ?? "");
+  if ($name === "") $errors[] = "Name is required";
+  if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Enter a valid e-mail";
+  if (!$errors) { echo "Thank you, " . htmlspecialchars($name); }
+}
+foreach ($errors as $e) echo "&lt;p style='color:red'&gt;$e&lt;/p&gt;";
+?&gt;
+&lt;form method="post" action=""&gt;
+  Name: &lt;input type="text" name="name" value="&lt;?= htmlspecialchars($name) ?&gt;"&gt;&lt;br&gt;
+  E-mail: &lt;input type="text" name="email" value="&lt;?= htmlspecialchars($email) ?&gt;"&gt;&lt;br&gt;
+  &lt;input type="submit" value="Register"&gt;
+&lt;/form&gt;</pre>
+<div class="tw"><table><tr><th>Point</th><th>GET</th><th>POST</th></tr><tr><td>Where data goes</td><td>In the URL after ?</td><td>In the request body</td></tr><tr><td>Visible</td><td>Yes</td><td>No</td></tr><tr><td>Size limit</td><td>About 2000 characters</td><td>Large (set in php.ini)</td></tr><tr><td>Bookmark</td><td>Possible</td><td>Not possible</td></tr><tr><td>PHP array</td><td><code>$_GET</code></td><td><code>$_POST</code></td></tr><tr><td>Use for</td><td>Search, filters</td><td>Login, registration, uploads</td></tr></table></div>
+<div class="note exam"><b class="nt">How to answer in the exam</b><p>For OOP questions: first define the idea in one line, give the real-world comparison (blueprint and house), write a small class with output, and mention the keyword used (<code>class</code>, <code>new</code>, <code>extends</code>, <code>__construct</code>). For forms: draw the flow Form, Browser, Server (PHP), Response, and write the HTML and the PHP file together.</p></div></div>
+<div class="topic"><h3>Likely questions and checklist</h3>
+<details><summary>What is a function? Explain call by value and by reference.</summary><div class="ans"><p>A reusable named block. By value passes a copy; by reference (&amp;) lets the function change the original.</p></div></details>
+<details><summary>What is a class and an object? Explain constructor and destructor.</summary><div class="ans"><p>Class is a blueprint, object is its instance. __construct runs on creation to initialise; __destruct runs when the object is destroyed.</p></div></details>
+<details><summary>Explain inheritance and overloading in PHP.</summary><div class="ans"><p>Inheritance: child extends parent and reuses or overrides members. Overloading: dynamic members via magic methods __get, __set, __call.</p></div></details>
+<details><summary>Differentiate GET and POST.</summary><div class="ans"><p>GET sends data in the URL, visible and limited; POST sends in the body, hidden, no practical limit.</p></div></details>
+<ul class="check"><li><label><input type="checkbox" data-k="3-1"><span>I can write functions with default, return and reference</span></label></li><li><label><input type="checkbox" data-k="3-2"><span>I know the date() format letters</span></label></li><li><label><input type="checkbox" data-k="3-3"><span>I can write a class with constructor and inherit it</span></label></li><li><label><input type="checkbox" data-k="3-4"><span>I can build a form and read it with $_POST</span></label></li></ul></div></section>
+
+<!-- UNIT IV -->
+<section class="unit" id="unit4" style="--u:var(--u4)"><div class="no">Unit IV</div><h2>Database handling: PHP with MySQL</h2>
+<p class="cov">MySQL database terms and data types, MySQL client and phpMyAdmin, MySQL commands, PHP MySQL functions, connecting and selecting a database, executing queries, retrieving and counting results, updating records.</p>
+<div class="topic"><h3>Introduction to MySQL and database terms</h3>
+<p><b>MySQL</b> is a free, open-source <b>relational database management system (RDBMS)</b> that stores data in tables and is used with SQL (Structured Query Language). Most PHP sites use it (the XAMPP version is MariaDB, which works the same way).</p>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Database</td><td>An organised collection of data</td></tr><tr><td>Table</td><td>Data in rows and columns (like a spreadsheet)</td></tr><tr><td>Record (row, tuple)</td><td>One entry, e.g. one student</td></tr><tr><td>Field (column, attribute)</td><td>One piece of data, e.g. name</td></tr><tr><td>Primary key</td><td>Column that uniquely identifies each row (cannot be null or repeat)</td></tr><tr><td>Foreign key</td><td>Column that refers to the primary key of another table</td></tr><tr><td>Index</td><td>Structure that makes searching faster</td></tr><tr><td>Query</td><td>An SQL request to the database</td></tr></table></div>
+<div class="tw"><table><tr><th>Group</th><th>Data types</th></tr><tr><td>Numeric</td><td><code>INT</code>, <code>TINYINT</code>, <code>BIGINT</code>, <code>FLOAT</code>, <code>DOUBLE</code>, <code>DECIMAL(10,2)</code></td></tr><tr><td>Text</td><td><code>CHAR(n)</code> fixed length, <code>VARCHAR(n)</code> variable length, <code>TEXT</code>, <code>ENUM</code></td></tr><tr><td>Date and time</td><td><code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>, <code>TIMESTAMP</code>, <code>YEAR</code></td></tr><tr><td>Binary</td><td><code>BLOB</code></td></tr></table></div></div>
+<div class="topic"><h3>Accessing MySQL: client and phpMyAdmin</h3>
+<p>The <b>MySQL command-line client</b> is a text window: <code>mysql -u root -p</code>, then type SQL commands ending with a semicolon. <b>phpMyAdmin</b> is a web-based tool that comes with XAMPP, opened at <code>http://localhost/phpmyadmin</code>. It has a graphical interface to create databases and tables, insert and edit rows, run SQL, import and export data, and manage users, so no commands need to be remembered. Default XAMPP login: user <code>root</code> with an empty password (change it on a live server).</p></div>
+<div class="topic"><h3>MySQL commands</h3>
+<pre>CREATE DATABASE college;
+USE college;
+CREATE TABLE students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  course VARCHAR(20),
+  marks INT
+);
+INSERT INTO students (name, course, marks) VALUES ('Asha', 'BCA', 82);
+SELECT * FROM students;
+SELECT name FROM students WHERE marks &gt; 70 ORDER BY marks DESC;
+UPDATE students SET marks = 90 WHERE id = 1;
+DELETE FROM students WHERE id = 2;
+ALTER TABLE students ADD email VARCHAR(60);
+DROP TABLE students;       -- deletes the table
+SHOW DATABASES;  SHOW TABLES;  DESCRIBE students;</pre>
+<p>Groups: <b>DDL</b> (CREATE, ALTER, DROP) defines structure; <b>DML</b> (INSERT, UPDATE, DELETE, SELECT) handles data. Always use <code>WHERE</code> with UPDATE and DELETE, or every row is changed.</p></div>
+<div class="topic"><h3>Using PHP with MySQL</h3>
+<div class="note old"><b class="nt">Outdated</b><p>Older books use functions like <code>mysql_connect()</code>, <code>mysql_select_db()</code>, <code>mysql_query()</code>, <code>mysql_fetch_array()</code>, <code>mysql_num_rows()</code>. These were <b>removed in PHP 7</b>. Learn their names for the exam, but write new code with <b>MySQLi</b> or <b>PDO</b>, shown below, which have the same ideas.</p></div>
+<div class="tw"><table><tr><th>Old mysql_ function</th><th>MySQLi (procedural)</th></tr><tr><td><code>mysql_connect</code></td><td><code>mysqli_connect(host, user, pass, db)</code></td></tr><tr><td><code>mysql_select_db</code></td><td><code>mysqli_select_db($con, "db")</code></td></tr><tr><td><code>mysql_query</code></td><td><code>mysqli_query($con, $sql)</code></td></tr><tr><td><code>mysql_fetch_array / assoc</code></td><td><code>mysqli_fetch_array / mysqli_fetch_assoc($result)</code></td></tr><tr><td><code>mysql_num_rows</code></td><td><code>mysqli_num_rows($result)</code></td></tr><tr><td><code>mysql_error, mysql_close</code></td><td><code>mysqli_error($con)</code>, <code>mysqli_close($con)</code></td></tr></table></div>
+<h4>Connecting and selecting the database</h4>
+<pre>&lt;?php
+$con = mysqli_connect("localhost", "root", "", "college");   // host, user, password, database
+if (!$con) { die("Connection failed: " . mysqli_connect_error()); }
+echo "Connected";
+// mysqli_select_db($con, "college");   // use this to switch database
+?&gt;</pre>
+<h4>Executing queries, retrieving results, counting records</h4>
+<pre>$result = mysqli_query($con, "SELECT * FROM students");
+echo "Total records: " . mysqli_num_rows($result);        // counting
+
+while ($row = mysqli_fetch_assoc($result)) {               // one row at a time
+  echo $row["id"] . " " . $row["name"] . " " . $row["marks"] . "&lt;br&gt;";
+}
+
+// insert
+mysqli_query($con, "INSERT INTO students (name, course, marks) VALUES ('Ravi','BCA',67)");
+echo mysqli_affected_rows($con) . " row added, id " . mysqli_insert_id($con);</pre>
+<p><b>Fetch functions:</b> <code>mysqli_fetch_assoc</code> (keys are column names), <code>mysqli_fetch_row</code> (numeric keys), <code>mysqli_fetch_array</code> (both), <code>mysqli_fetch_all</code> (all rows at once). <code>mysqli_num_rows</code> counts rows returned by SELECT; <code>mysqli_affected_rows</code> counts rows changed by INSERT, UPDATE, DELETE.</p>
+<h4>Updating records with PHP</h4>
+<pre>$id = (int) $_POST["id"];
+$marks = (int) $_POST["marks"];
+$sql = "UPDATE students SET marks = $marks WHERE id = $id";
+if (mysqli_query($con, $sql)) { echo mysqli_affected_rows($con) . " record updated"; }
+else { echo "Error: " . mysqli_error($con); }
+mysqli_close($con);
+
+// SAFE way: prepared statement (stops SQL injection)
+$st = mysqli_prepare($con, "UPDATE students SET marks = ? WHERE id = ?");
+mysqli_stmt_bind_param($st, "ii", $marks, $id);    // i = integer, s = string
+mysqli_stmt_execute($st);</pre>
+<div class="note tip"><b class="nt">Remember</b><p>Never put raw user input into an SQL string. An input like <code>' OR '1'='1</code> can break the query (SQL injection). Use prepared statements with <code>?</code> placeholders, or cast numbers with <code>(int)</code>.</p></div></div>
+<div class="topic"><h3>Teaching notes for Unit IV: explained in simple words</h3>
+<h4>1. Why do we need a database?</h4>
+<p>Suppose a college stores student records in a text file. Searching for one student means reading the whole file; two staff members changing it together can damage it; and there is no protection or structure. A <b>database</b> solves this: it is an organised store of data that can be searched, changed and shared quickly and safely. The software that manages it is a <b>DBMS</b>. In a <b>relational</b> DBMS (RDBMS) data is kept in <b>tables</b> that can be linked to each other. <b>MySQL</b> is the most popular open-source RDBMS, owned by Oracle (its community fork MariaDB comes inside XAMPP). The reason PHP and MySQL go together is that PHP is good at making web pages and MySQL is good at storing data: PHP receives a form, saves it into MySQL, later reads it back and shows it as HTML.</p>
+<h4>2. Database terms and data types</h4>
+<p>A <b>database</b> contains <b>tables</b>. A <b>table</b> looks like a spreadsheet: each vertical <b>column</b> (field or attribute) holds one kind of fact, such as name; each horizontal <b>row</b> (record or tuple) holds everything about one item, such as one student. The <b>primary key</b> is the column that identifies each row uniquely, so that no two students share the same roll number; it cannot be empty or repeated, and is often an <code>AUTO_INCREMENT</code> number that MySQL fills automatically. A <b>foreign key</b> is a column that stores the primary key of another table to link them (for example the course id inside the students table). A <b>schema</b> is the structure of the database, an <b>index</b> makes searches faster, and a <b>query</b> is a request written in <b>SQL</b>.</p>
+<p>When a column is made, a <b>data type</b> must be chosen, which decides what can be stored and how much space it takes. <b>Numeric:</b> <code>INT</code> (whole numbers), <code>TINYINT</code> (very small), <code>BIGINT</code> (very big), <code>FLOAT</code> and <code>DOUBLE</code> (approximate decimals), <code>DECIMAL(10,2)</code> (exact decimals, best for money). <b>Text:</b> <code>CHAR(n)</code> always uses n characters (fixed, good for codes like PIN), <code>VARCHAR(n)</code> uses only as much as needed up to n (names, e-mails), <code>TEXT</code> for long passages, <code>ENUM('M','F')</code> for a fixed list. <b>Date and time:</b> <code>DATE</code> (2026-11-23), <code>TIME</code>, <code>DATETIME</code> and <code>TIMESTAMP</code> (both date and time), <code>YEAR</code>. <b>Binary:</b> <code>BLOB</code> for images and files (usually better to store the file path instead).</p>
+<h4>3. Accessing MySQL: command-line client and phpMyAdmin</h4>
+<p>There are two common ways to talk to MySQL by hand. The <b>MySQL client</b> is a text program: open the command prompt (or the XAMPP shell), go to the MySQL <code>bin</code> folder and type <code>mysql -u root -p</code>; after the <code>mysql&gt;</code> prompt appears you type SQL commands, each ending with a semicolon, and see results as text tables. <code>exit</code> leaves it. It is fast and works everywhere, even on servers without a screen, but you must remember the commands. <b>phpMyAdmin</b> is a web application written in PHP that gives a graphical screen for the same work. Start Apache and MySQL in XAMPP, then open <code>http://localhost/phpmyadmin</code> in the browser. In the left panel you see the databases. To <b>create a database</b> click New, type the name and press Create. To <b>create a table</b> choose the database, enter the table name and number of columns, then for every column give the name, type, length, tick <b>A_I</b> (auto-increment) and select <b>Primary</b> for the id column, and press Save. The <b>Insert</b> tab adds rows through a form, <b>Browse</b> shows rows (with edit and delete links), <b>SQL</b> runs any command, and <b>Export</b> and <b>Import</b> make and load backups. It also manages users and privileges. The default XAMPP user is root with no password, which is only safe on your own computer.</p>
+<h4>4. MySQL commands</h4>
+<p>SQL commands are grouped by purpose. <b>DDL (Data Definition Language)</b> changes the structure: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>. <b>DML (Data Manipulation Language)</b> works on the data: <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>. Commands are not case-sensitive, but table and column names may be on Linux servers, so keep a consistent style.</p>
+<pre>CREATE DATABASE college;
+USE college;
+
+CREATE TABLE students (
+  roll   INT AUTO_INCREMENT PRIMARY KEY,
+  name   VARCHAR(50) NOT NULL,
+  course VARCHAR(20) DEFAULT 'BCA',
+  marks  DECIMAL(5,2),
+  joined DATE
+);
+
+INSERT INTO students (name, course, marks, joined)
+VALUES ('Asha', 'BCA', 82.5, '2025-07-01'),
+       ('Ravi', 'BSc', 67, '2025-07-02');
+
+SELECT * FROM students;                           -- all rows, all columns
+SELECT name, marks FROM students WHERE marks &gt;= 70;
+SELECT * FROM students ORDER BY marks DESC LIMIT 3;   -- top three
+SELECT COUNT(*), AVG(marks), MAX(marks) FROM students;
+SELECT * FROM students WHERE name LIKE 'A%';      -- names starting with A
+
+UPDATE students SET marks = 90 WHERE roll = 1;
+DELETE FROM students WHERE roll = 2;
+ALTER TABLE students ADD email VARCHAR(60);
+TRUNCATE TABLE students;                          -- removes all rows
+DROP TABLE students;                              -- removes the table
+SHOW DATABASES;   SHOW TABLES;   DESCRIBE students;</pre>
+<div class="note tip"><b class="nt">Remember</b><p>Forgetting <code>WHERE</code> in UPDATE or DELETE changes or removes <b>every</b> row. Always write the WHERE first when you practise.</p></div>
+<h4>5. PHP MySQL functions and the three ways to connect</h4>
+<p>PHP talks to MySQL through an <b>extension</b>, a set of functions. There have been three. The original <b>mysql_*</b> extension is <b>removed from PHP 7</b>, so old tutorials using <code>mysql_connect</code> will not run on a modern server. <b>MySQLi</b> ("improved") works only with MySQL and offers both a function style and an object style, plus prepared statements. <b>PDO</b> (PHP Data Objects) works with many databases using the same code. The syllabus topics (connect, select database, run query, fetch, count, update) are the same in all of them, only the function names change, so learn the idea and write it in MySQLi.</p>
+<h4>6. Connecting to MySQL and selecting the database</h4>
+<p>To use the database, the PHP script first opens a <b>connection</b>, giving four things: the <b>host</b> (where MySQL runs, usually <code>localhost</code>), the <b>username</b>, the <b>password</b> and the <b>database name</b>. The function returns a <b>connection object</b> which you pass to every later call, or <code>false</code> if something is wrong (MySQL not started, wrong password). Always check for this and show the reason from <code>mysqli_connect_error()</code> while developing. If you connect without a database name, choose one afterwards with <code>mysqli_select_db($con, "college")</code>. Put these settings in one file, <code>config.php</code>, and <code>require</code> it from every page. At the end, release the connection with <code>mysqli_close($con)</code>, although PHP also does it when the script ends. In the object style: <code>$con = new mysqli("localhost", "root", "", "college");</code>.</p>
+<pre>&lt;?php
+// config.php
+$con = mysqli_connect("localhost", "root", "", "college");
+if (!$con) {
+  die("Connection failed: " . mysqli_connect_error());
+}
+mysqli_set_charset($con, "utf8mb4");   // so Hindi and other text store correctly
+?&gt;</pre>
+<h4>7. Executing simple queries</h4>
+<p><code>mysqli_query($con, $sql)</code> sends one SQL statement to MySQL. For <b>INSERT, UPDATE, DELETE</b> it returns <code>true</code> or <code>false</code>; for <b>SELECT</b> it returns a <b>result set</b> (a handle to the rows that were found, not the rows themselves) or false. When it fails, <code>mysqli_error($con)</code> tells why, which is the first thing to check when something does not work. After a change, <code>mysqli_affected_rows($con)</code> says how many rows were changed and <code>mysqli_insert_id($con)</code> returns the auto-increment id of the row just added. Strings in the SQL must be inside quotes, numbers need none.</p>
+<pre>require "config.php";
+$sql = "INSERT INTO students (name, course, marks) VALUES ('Neha', 'BCA', 77)";
+if (mysqli_query($con, $sql)) {
+  echo "Added. New roll number: " . mysqli_insert_id($con);
+} else {
+  echo "Error: " . mysqli_error($con);
+}</pre>
+<h4>8. Retrieving query results and counting returned records</h4>
+<p>A SELECT gives a result set, from which rows are taken <b>one at a time</b> using a fetch function inside a <code>while</code> loop. Each call returns the next row and returns <code>null</code> when no rows are left, which ends the loop. <code>mysqli_fetch_assoc($r)</code> gives the row as an associative array with column names as keys (the most readable); <code>mysqli_fetch_row($r)</code> gives numeric keys; <code>mysqli_fetch_array($r)</code> gives both; <code>mysqli_fetch_object($r)</code> gives an object; <code>mysqli_fetch_all($r, MYSQLI_ASSOC)</code> gets all rows at once. To <b>count</b> the rows returned by a SELECT, use <code>mysqli_num_rows($r)</code>; use it to say "No records found". To count changed rows after INSERT, UPDATE or DELETE use <code>mysqli_affected_rows($con)</code>. You can also count in SQL itself with <code>SELECT COUNT(*)</code>, which is better for large tables. Free memory with <code>mysqli_free_result($r)</code>.</p>
+<pre>require "config.php";
+$r = mysqli_query($con, "SELECT roll, name, course, marks FROM students ORDER BY name");
+$total = mysqli_num_rows($r);
+echo "&lt;p&gt;Total students: $total&lt;/p&gt;";
+if ($total &gt; 0) {
+  echo "&lt;table border='1'&gt;&lt;tr&gt;&lt;th&gt;Roll&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;";
+  while ($row = mysqli_fetch_assoc($r)) {
+    echo "&lt;tr&gt;&lt;td&gt;{$row['roll']}&lt;/td&gt;&lt;td&gt;" . htmlspecialchars($row['name']) .
+         "&lt;/td&gt;&lt;td&gt;{$row['course']}&lt;/td&gt;&lt;td&gt;{$row['marks']}&lt;/td&gt;&lt;/tr&gt;";
+  }
+  echo "&lt;/table&gt;";
+} else { echo "No records found"; }</pre>
+<h4>9. Updating records with PHP</h4>
+<p>Updating is normally done in two pages. On the first page the user sees the list with an <b>Edit</b> link such as <code>edit.php?roll=3</code>. The edit page reads the roll number from the URL, fetches that row with SELECT, and shows a form already filled with the old values (the roll number kept in a hidden field). When the user submits, a second script receives the new values from <code>$_POST</code>, runs an <code>UPDATE ... WHERE roll = ...</code>, checks the result, and then shows a success message or redirects with <code>header("Location: list.php")</code>. Deleting works the same way with a DELETE query; confirm with the user first.</p>
+<pre>// update.php  (receives the edit form)
+require "config.php";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  $roll  = (int) $_POST["roll"];
+  $name  = $_POST["name"];
+  $marks = (float) $_POST["marks"];
+
+  // prepared statement: safe against SQL injection
+  $st = mysqli_prepare($con, "UPDATE students SET name = ?, marks = ? WHERE roll = ?");
+  mysqli_stmt_bind_param($st, "sdi", $name, $marks, $roll);   // s=string d=decimal i=integer
+  if (mysqli_stmt_execute($st)) {
+    echo mysqli_stmt_affected_rows($st) . " record updated";
+  } else { echo "Error: " . mysqli_error($con); }
+  mysqli_stmt_close($st);
+}
+mysqli_close($con);</pre>
+<p><b>Why prepared statements?</b> If you join user input straight into the SQL text, a visitor can type <code>x'; DROP TABLE students; --</code> or <code>' OR '1'='1</code> and change the meaning of the query. This attack is <b>SQL injection</b>, one of the most common web attacks. In a prepared statement the SQL with <code>?</code> placeholders is sent first, the values are sent separately, so the database treats them only as data. Along with this, use <code>htmlspecialchars()</code> when printing data, never show raw MySQL errors to visitors on a live site, and never use the root account for the application.</p>
+<div class="note exam"><b class="nt">How to answer in the exam</b><p>For "connect and display" questions write the five steps in order: (1) connect, (2) check connection, (3) write and run the query, (4) fetch rows in a while loop, (5) close. Mention that mysql_* functions are removed and that you use mysqli. Draw the flow Browser, PHP, MySQL, PHP, HTML.</p></div></div>
+<div class="topic"><h3>Likely questions and checklist</h3>
+<details><summary>Explain the steps to connect PHP to MySQL and display records.</summary><div class="ans"><p>Connect with mysqli_connect, check for errors, run SELECT with mysqli_query, loop with mysqli_fetch_assoc, print the fields, close the connection.</p></div></details>
+<details><summary>Write the MySQL commands to create a table, insert, update and delete.</summary><div class="ans"><p>CREATE TABLE, INSERT INTO ... VALUES, UPDATE ... SET ... WHERE, DELETE FROM ... WHERE; examples as in the commands section.</p></div></details>
+<details><summary>What is phpMyAdmin? Name MySQL data types.</summary><div class="ans"><p>A web tool for managing MySQL graphically. Types: INT, FLOAT, DECIMAL, CHAR, VARCHAR, TEXT, DATE, DATETIME, TIMESTAMP, BLOB.</p></div></details>
+<details><summary>How do you count returned records and update a record?</summary><div class="ans"><p>mysqli_num_rows($result) counts SELECT rows; an UPDATE query is run with mysqli_query and mysqli_affected_rows reports how many rows changed.</p></div></details>
+<ul class="check"><li><label><input type="checkbox" data-k="4-1"><span>I know the database terms and data types</span></label></li><li><label><input type="checkbox" data-k="4-2"><span>I can write CREATE, INSERT, SELECT, UPDATE, DELETE</span></label></li><li><label><input type="checkbox" data-k="4-3"><span>I can connect and display records with PHP</span></label></li><li><label><input type="checkbox" data-k="4-4"><span>I can update a record and explain prepared statements</span></label></li></ul></div></section>
+<footer>End of guide. Type every example yourself in XAMPP and change one thing at a time. Good luck with the exam.</footer>
+</div>
+<script>
+(function(){var r=document.documentElement;
+try{var s=localStorage.getItem('php-theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+document.getElementById('tb').onclick=function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('php-theme',n)}catch(e){}};
+document.querySelectorAll('.check input').forEach(function(b){try{if(localStorage.getItem('php-'+b.dataset.k)==='1')b.checked=true}catch(e){}
+b.onchange=function(){try{localStorage.setItem('php-'+b.dataset.k,b.checked?'1':'0')}catch(e){}}});})();
+</script></body></html>
